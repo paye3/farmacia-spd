@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etiquetas Farmacia - Gda. Asun Nosti Alés</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root {
+    --verde: #1f7a5a;
+    --verde-oscuro: #166246;
+    --verde-claro: #e7f6ef;
+    --verde-medio: #9fd4bd;
+    --gris: #667085;
+    --borde: #d6dbe0;
+    --fondo: #eef2f4;
+    --rojo: #b42318;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--fondo); color: #1f2933; font-size: 16px;
+  }
+  header { background: var(--verde); color: #fff; padding: 16px 28px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 650; }
+  header .sub { margin-top: 2px; font-size: 14px; opacity: .9; }
+
+  .inicio { max-width: 1100px; margin: 0 auto; padding: 36px 20px 24px; }
+  .inicio h2 { margin: 0 0 6px; font-size: 26px; }
+  .inicio .lead { margin: 0 0 22px; color: var(--gris); }
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .tarjeta {
+    text-align: left; background: #fff; border: 2px solid transparent; border-radius: 16px;
+    padding: 18px; cursor: pointer; box-shadow: 0 1px 2px rgba(16,24,40,.06);
+    display: flex; flex-direction: column; gap: 8px; min-height: 210px;
+  }
+  .tarjeta:hover, .tarjeta:focus-visible { border-color: var(--verde); outline: none; }
+  .tarjeta strong { font-size: 20px; }
+  .tarjeta span { color: var(--gris); font-size: 15px; }
+  .muestra { margin-top: auto; background: #f7f8f9; border-radius: 8px; padding: 10px; }
+  .muestra .peg {
+    border: 1px solid #222; border-radius: 2px; padding: 4px 6px; font-size: 11px; line-height: 1.35;
+    background: #fff; max-width: 230px;
+  }
+  .muestra .peg b { font-weight: 650; }
+  .muestra .rejilla { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .muestra .eti {
+    background: #fff; border-radius: 2px; text-align: center; font-size: 8px; line-height: 1.25;
+    padding: 4px 1px; color: #333;
+  }
+
+  .trabajo { display: none; grid-template-columns: minmax(340px, 480px) 1fr; gap: 22px; padding: 18px 22px 28px; align-items: start; }
+  .trabajo.activo { display: grid; }
+  @media (max-width: 980px) { .trabajo.activo { grid-template-columns: 1fr; } }
+  .volver {
+    grid-column: 1 / -1; justify-self: start; border: none; background: transparent; color: var(--verde-oscuro);
+    font-size: 15px; font-weight: 650; cursor: pointer; padding: 4px 0;
+  }
+  .volver:hover { text-decoration: underline; }
+  .panel { background: #fff; border-radius: 16px; padding: 8px 20px 20px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+  .bloque { padding: 16px 0; border-bottom: 1px solid #eef1f3; }
+  .bloque:last-child { border-bottom: none; }
+  .cab { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .bola {
+    flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--verde); color: #fff;
+    display: grid; place-items: center; font-weight: 700;
+  }
+  .cab h3 { margin: 2px 0 0; font-size: 17px; }
+  .cab p { margin: 2px 0 0; color: var(--gris); font-size: 14px; }
+
+  input[type=text], input[type=number] {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--borde); border-radius: 10px; font-size: 16px;
+  }
+  input[type=text] { text-transform: uppercase; }
+  input[type=text]::placeholder { text-transform: none; }
+  input:focus { outline: 2px solid var(--verde-medio); border-color: var(--verde); }
+  .lista-pac { margin-top: 10px; max-height: 280px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+  .pac {
+    display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+    border: 1.5px solid var(--borde); background: #fff; border-radius: 10px; padding: 10px 12px;
+    font-size: 15px; cursor: pointer;
+  }
+  .pac:hover { border-color: var(--verde-medio); }
+  .pac.sel { border-color: var(--verde); background: var(--verde-claro); font-weight: 650; }
+  .punto { width: 18px; height: 18px; border-radius: 4px; border: 2px solid #c5cdd4; flex: none; }
+  .pac.sel .punto { border-color: var(--verde); background: var(--verde); box-shadow: inset 0 0 0 3px #fff; }
+  .grupo-pac { margin-bottom: 8px; }
+  .grupo-pac > b { display: block; margin: 8px 0 4px; }
+  .btn.ancho { width: 100%; margin-top: 14px; }
+  .pac .nombre { flex: 1; }
+  .pac .borrar {
+    border: none; background: transparent; color: var(--gris); cursor: pointer; font-size: 13px; padding: 4px;
+  }
+  .pac .borrar:hover { color: var(--rojo); }
+  .pac .cuenta { color: var(--gris); font-size: 13px; font-weight: 400; }
+  .pac.nuevo { border-style: dashed; color: var(--verde-oscuro); font-weight: 650; justify-content: center; }
+  .vacio { color: var(--gris); font-size: 14px; padding: 8px 2px; }
+
+  .atajos { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .atajo {
+    border: 1.5px solid var(--borde); background: #fff; border-radius: 999px; padding: 8px 14px;
+    font-size: 14px; cursor: pointer; font-weight: 600;
+  }
+  .atajo:hover, .atajo.activo { border-color: var(--verde); background: var(--verde-claro); color: var(--verde-oscuro); }
+
+  .cal { border: 1px solid var(--borde); border-radius: 12px; padding: 10px; user-select: none; }
+  .cal-cab { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .cal-cab .mes { font-weight: 700; text-transform: capitalize; }
+  .cal-cab button {
+    border: 1px solid var(--borde); background: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 14px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+  .cal-dsem { text-align: center; font-size: 12px; color: var(--gris); font-weight: 700; padding: 4px 0; }
+  .cal-dia {
+    text-align: center; padding: 9px 0; border-radius: 8px; cursor: pointer; font-size: 15px;
+    border: none; background: transparent;
+  }
+  .cal-dia:hover { background: #eef2f5; }
+  .cal-dia.otro { color: #b4bcc4; }
+  .cal-dia.hoy { font-weight: 800; }
+  .cal-dia.hover { background: #e7f6ef; }
+  .cal-dia.rango { background: var(--verde-claro); border-radius: 0; }
+  .cal-dia.ini, .cal-dia.fin { background: var(--verde); color: #fff; }
+  .cal-dia.ini { border-radius: 8px 0 0 8px; }
+  .cal-dia.fin { border-radius: 0 8px 8px 0; }
+  .cal-dia.ini.fin { border-radius: 8px; }
+  .frase {
+    margin-top: 10px; background: var(--verde-claro); border-radius: 10px; padding: 10px 12px; font-size: 15px;
+  }
+  .frase b { color: var(--verde-oscuro); }
+
+  .dos { display: flex; gap: 22px; flex-wrap: wrap; }
+  .mini-etiq { font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+  .stepper { display: flex; align-items: center; border: 1.5px solid var(--borde); border-radius: 12px; overflow: hidden; width: max-content; background: #fff; }
+  .stepper button {
+    width: 46px; height: 46px; border: none; background: #f3f5f7; font-size: 24px; cursor: pointer; color: #1f2933;
+  }
+  .stepper button:hover { background: var(--verde-claro); }
+  .stepper input {
+    width: 64px; border: none; text-align: center; font-size: 20px; font-weight: 700; padding: 0; border-radius: 0;
+  }
+  .stepper input:focus { outline: none; }
+  .stepper input::-webkit-outer-spin-button, .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .en-hoja { display: flex; flex-direction: column; gap: 6px; }
+  .item-hoja {
+    display: flex; align-items: center; gap: 8px; background: #f7f8f9; border-radius: 10px; padding: 8px 10px; font-size: 14px;
+  }
+  .item-hoja span { flex: 1; }
+  .item-hoja button { border: none; background: transparent; cursor: pointer; color: var(--gris); font-size: 18px; }
+  .item-hoja button:hover { color: var(--rojo); }
+  .link {
+    border: none; background: none; color: var(--gris); cursor: pointer; font-size: 13px; text-decoration: underline; padding: 6px 0;
+  }
+
+  .lado { position: sticky; top: 16px; }
+  .lado h2 { margin: 0 0 4px; font-size: 17px; }
+  .lado .pie { color: var(--gris); font-size: 13px; margin: 8px 0 0; }
+  .paginador { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 32px; }
+  .paginador button {
+    border: 1px solid var(--borde); background: #fff; border-radius: 8px; width: 32px; height: 32px; cursor: pointer; font-size: 16px;
+  }
+  .paginador button:disabled { opacity: .35; cursor: default; }
+  .papel {
+    height: min(62vh, 700px); width: auto; max-width: 100%; aspect-ratio: 210 / 297; background: #fff; position: relative;
+    border-radius: 4px; box-shadow: 0 12px 32px rgba(16, 24, 40, .14); overflow: hidden; container-type: inline-size;
+  }
+  .papel .hint {
+    position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: center; text-align: center;
+    color: var(--gris); padding: 48px 24px; font-size: 15px;
+  }
+  .mini {
+    position: absolute; border: 1px solid #222; background: #fff; overflow: hidden;
+    display: flex; flex-direction: column; font-size: 1.45cqw; line-height: 1.15; color: #111;
+  }
+  .mini .ln { display: flex; align-items: center; min-height: 0; flex: 1 1 0; }
+  .mini .ln.tel { flex: 1.45; }
+  .mini .k { width: 31%; padding: 0 0.4cqw; }
+  .mini .v { flex: 1; font-weight: 650; padding-right: 0.4cqw; }
+  .mini.borrador { border: 1.5px dashed var(--verde); background: #f3faf6; }
+  .etiqueta {
+    position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; font-size: 1.15cqw; line-height: 1.25; overflow: hidden; padding: 1px;
+  }
+  .etiqueta.corte { outline: 1px dashed #c5cdd4; }
+  .etiqueta b { font-weight: 650; }
+
+  .barra {
+    display: none; margin-top: 12px; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .barra.activa { display: flex; }
+  .barra .texto { flex: 1 1 100%; font-size: 14px; color: #344054; }
+  .barra .texto b { color: var(--verde-oscuro); }
+  button.btn {
+    border: none; border-radius: 10px; padding: 12px 18px; font-size: 16px; cursor: pointer; font-weight: 700;
+    background: var(--verde); color: #fff;
+  }
+  button.btn:hover { background: var(--verde-oscuro); }
+  button.btn.sec { background: #e8ecef; color: #1f2933; }
+  button.btn.sec:hover { background: #dde2e6; }
+  button.btn:disabled { opacity: .45; cursor: default; }
+  .interruptor { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-top: 12px; }
+
+  details.copia { max-width: 1100px; margin: 8px auto 28px; padding: 0 20px; color: var(--gris); font-size: 14px; }
+  details.copia button {
+    border: 1px solid var(--borde); background: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; margin-right: 8px;
+  }
+  .oculto { display: none !important; }
+  .estado-datos {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 28px; font-size: 14px;
+    background: #fff4d6; color: #5c3d00; border-bottom: 1px solid #f0d48a;
+  }
+  .estado-datos.ok { background: var(--verde-claro); color: var(--verde-oscuro); border-bottom-color: var(--verde-medio); }
+  .estado-datos.mal { background: #fde8e6; color: var(--rojo); border-bottom-color: #f3b8b2; }
+  .estado-datos span { flex: 1 1 260px; }
+  .estado-datos button {
+    border: 1.5px solid currentColor; background: #fff; color: inherit; border-radius: 999px; padding: 7px 14px;
+    font-size: 14px; font-weight: 650; cursor: pointer; min-height: 36px;
+  }
+  .estado-datos.ok button { border-color: var(--verde-medio); font-weight: 600; }
+  #dlg-cargar { border: none; border-radius: 16px; padding: 22px; max-width: 460px; width: calc(100% - 32px); box-shadow: 0 20px 50px rgba(16,24,40,.3); }
+  #dlg-cargar::backdrop { background: rgba(16, 24, 40, .45); }
+  #dlg-cargar h3 { margin: 0 0 6px; font-size: 19px; overflow-wrap: anywhere; }
+  #dlg-cargar p { margin: 0 0 14px; color: #344054; }
+  .dlg-opciones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+  .dlg-opciones button { text-align: left; }
+  .dlg-opciones small { display: block; font-weight: 400; font-size: 13px; margin-top: 3px; opacity: .85; }
+  .acceso { display: none; justify-content: center; padding: 40px 16px; }
+  body.sin-sesion .acceso { display: flex; }
+  body.sin-sesion #inicio, body.sin-sesion #copia, body.sin-sesion #trabajo, body.sin-sesion #estado-datos { display: none !important; }
+  .acceso-caja { background: #fff; border-radius: 16px; padding: 26px; width: 100%; max-width: 420px; box-shadow: 0 1px 2px rgba(16,24,40,.06); display: flex; flex-direction: column; gap: 14px; margin: 0; }
+  .acceso-caja.ancha { max-width: 620px; }
+  .acceso-caja.oculto { display: none; }
+  .acceso-caja h2 { margin: 0; font-size: 24px; }
+  .acceso-caja h3 { margin: 8px 0 0; font-size: 16px; }
+  .acceso-sub { margin: 0; color: var(--gris); font-size: 14px; }
+  .acceso input[type=email], .acceso input[type=password], #dlg-usuarios input[type=email], #dlg-usuarios input[type=password] {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--borde); border-radius: 10px; font-size: 16px;
+  }
+  .acceso input:focus, #dlg-usuarios input:focus { outline: 2px solid var(--verde-medio); border-color: var(--verde); }
+  .acceso-error { color: var(--rojo); font-size: 14px; margin: 0; min-height: 1em; }
+  .acceso-info { color: #344054; font-size: 14px; margin: 0; }
+  .cfg-usuario { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; padding: 12px; background: #f7f8f9; border-radius: 12px; margin-bottom: 8px; }
+  #dlg-usuarios { border: none; border-radius: 16px; padding: 22px; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 20px 50px rgba(16,24,40,.3); }
+  #dlg-usuarios::backdrop { background: rgba(16, 24, 40, .45); }
+  #dlg-usuarios h3 { margin: 0 0 10px; font-size: 19px; }
+  #dlg-usuarios h4 { margin: 18px 0 8px; font-size: 15px; }
+  #dlg-usuarios .btn { margin-top: 10px; }
+  #usr-estado { font-size: 14px; min-height: 1em; margin: 12px 0 0; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1f2933; color: #fff;
+    padding: 10px 18px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 6;
+  }
+  .toast.ver { opacity: 1; }
+  #impresora { position: fixed; width: 0; height: 0; border: 0; }
+
+  /* ---------- Registro SPD ---------- */
+  .muestra .reg { background: #fff; border: 1px solid #222; font-size: 9px; line-height: 1.3; }
+  .muestra .reg div { display: grid; grid-template-columns: 2.2fr 1fr 1fr 0.8fr; border-top: 1px solid #222; }
+  .muestra .reg div:first-child { border-top: none; display: block; padding: 3px 5px; }
+  .muestra .reg span { padding: 2px 4px; border-left: 1px solid #222; font-size: inherit; color: #111; }
+  .muestra .reg span:first-child { border-left: none; }
+  .muestra .reg .th { background: #eef1f3; font-weight: 650; }
+  #panel-spd input[type=text]:not(#buscar-spd), #panel-spd textarea { text-transform: none; }
+  input[type=date], textarea {
+    width: 100%; padding: 11px 12px; border: 1px solid var(--borde); border-radius: 10px; font: inherit; font-size: 16px; background: #fff; color: inherit;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .campo { display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 650; }
+  .campo small { font-weight: 400; color: var(--gris); font-size: 13px; }
+  .campo.ancho { grid-column: 1 / -1; }
+  .escaner {
+    display: flex; flex-direction: column; gap: 6px; background: var(--verde-claro); border: 2px solid var(--verde-medio);
+    border-radius: 14px; padding: 14px;
+  }
+  .escaner:focus-within { border-color: var(--verde); }
+  .escaner b { font-size: 15px; }
+  #escaneo { font-size: 18px; padding: 14px; border-color: var(--verde-medio); font-family: ui-monospace, Consolas, monospace; }
+  .leido { font-size: 14px; color: #344054; min-height: 20px; }
+  .leido.error { color: var(--rojo); }
+  .meds { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .med { border: 1.5px solid var(--borde); border-radius: 12px; padding: 10px 12px 12px; background: #fff; }
+  .med.pend { border-color: #f0b44c; background: #fffaf0; }
+  .med.mal { border-color: var(--rojo); background: #fff5f4; }
+  .med.destello { animation: destello 1.2s ease-out; }
+  @keyframes destello { from { box-shadow: 0 0 0 4px var(--verde-medio); } to { box-shadow: 0 0 0 0 transparent; } }
+  .med-cab { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .med-cab .cn { width: 110px; padding: 7px 9px; font-size: 15px; font-weight: 700; }
+  .med-cab .estado { flex: 1; font-size: 13px; font-weight: 650; color: var(--verde-oscuro); }
+  .med.pend .estado { color: #9a5b00; }
+  .med.mal .estado { color: var(--rojo); }
+  .med-cab button { border: none; background: transparent; color: var(--gris); font-size: 20px; cursor: pointer; padding: 4px 8px; }
+  .med-cab button:hover { color: var(--rojo); }
+  .med .nombre-med { margin-bottom: 8px; }
+  .med .nombre-med.falta { border-color: #f0b44c; }
+  .med-fila { display: grid; grid-template-columns: 1.15fr 1fr 1.1fr 0.75fr; gap: 8px; margin-bottom: 8px; align-items: end; }
+  @media (max-width: 440px) { .med-fila { grid-template-columns: 1fr 1fr; } }
+  .med-pos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .med label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--gris); font-weight: 650; }
+  .med input[type=text] { padding: 8px 9px; font-size: 16px; border-radius: 8px; }
+  .med-pos input[type=text] { text-align: center; }
+  .med .mantener { margin-top: 8px; border: 1.5px solid #f0b44c; background: #fff; color: #7a4800; border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 650; cursor: pointer; }
+  .med .mantener:hover { background: #fff1d6; }
+  .verif { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .verif-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid #eef1f3; border-radius: 10px; padding: 8px 10px; }
+  .verif-fila .t { flex: 1 1 200px; font-size: 14px; }
+  .verif-fila .t b { display: block; font-size: 14px; }
+  .verif-fila .t span { color: var(--gris); font-size: 13px; }
+  .seg { display: flex; border: 1.5px solid var(--borde); border-radius: 999px; overflow: hidden; }
+  .seg button { border: none; background: #fff; padding: 8px 12px; font-size: 14px; font-weight: 650; cursor: pointer; min-height: 38px; }
+  .seg button + button { border-left: 1.5px solid var(--borde); }
+  .seg button.on[data-v=apto] { background: var(--verde); color: #fff; }
+  .seg button.on[data-v=no] { background: var(--rojo); color: #fff; }
+  .regs { display: flex; flex-direction: column; gap: 6px; }
+  .reg-item { display: flex; align-items: center; gap: 8px; background: #f7f8f9; border-radius: 10px; padding: 8px 10px; font-size: 14px; }
+  .reg-item.actual { background: var(--verde-claro); }
+  .reg-item span { flex: 1; }
+  .reg-item button { border: 1px solid var(--borde); background: #fff; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 13px; }
+  .reg-item button.x { border: none; background: transparent; color: var(--gris); font-size: 18px; }
+  .reg-item button.x:hover { color: var(--rojo); }
+  .acciones { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .papel svg { display: block; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: reduce) { .med.destello { animation: none; } }
+</style>
+</head>
+<body class="sin-sesion">
+
+<header>
+  <h1>Etiquetas de la farmacia</h1>
+  <div class="sub">GDA. ASUN NOSTI ALÉS · 971 13 85 21 / 722 52 71 52</div>
+</header>
+<div class="estado-datos" id="estado-datos"><span id="estado-datos-texto"></span><button type="button" id="btn-reintentar" class="oculto">Reintentar</button><button type="button" id="btn-usuarios">Usuarios y llave</button><button type="button" id="btn-cargar-json">Cargar archivo JSON</button><button type="button" id="btn-salir">Cerrar sesión</button></div>
+
+<section class="acceso" id="acceso">
+  <p class="acceso-caja acceso-info" id="acceso-cargando">Cargando…</p>
+  <form class="acceso-caja oculto" id="form-login" autocomplete="on">
+    <h2>Entrar</h2>
+    <p class="acceso-sub">Registro SPD y etiquetas de la farmacia.</p>
+    <label class="campo">Correo<input type="email" id="login-email" autocomplete="username" required></label>
+    <label class="campo">Contraseña<input type="password" id="login-pass" autocomplete="current-password" required></label>
+    <button class="btn ancho" type="submit" id="btn-entrar">Entrar</button>
+    <p class="acceso-error" id="login-error" role="alert"></p>
+  </form>
+  <form class="acceso-caja ancha oculto" id="form-config" autocomplete="off">
+    <h2>Configuración inicial</h2>
+    <p class="acceso-sub">Solo se hace una vez. Las contraseñas no se guardan en ningún sitio: con cada una se cifra una llave que solo esa contraseña puede abrir. Los datos se guardan cifrados (AES-256) en el repositorio privado.</p>
+    <label class="campo">Llave de GitHub (token)<input type="password" id="cfg-token" autocomplete="off" spellcheck="false"></label>
+    <h3>Usuarios</h3>
+    <div id="cfg-usuarios"></div>
+    <button type="button" class="atajo" id="cfg-mas">+ Otro usuario</button>
+    <h3>Datos que ya tienes (opcional)</h3>
+    <label class="campo">Archivo datos_spd.json de la versión anterior<input type="file" id="cfg-json" accept=".json,application/json"></label>
+    <button class="btn ancho" type="submit" id="btn-crear">Crear y entrar</button>
+    <p class="acceso-error" id="cfg-estado" role="status"></p>
+  </form>
+</section>
+
+<dialog id="dlg-usuarios">
+  <h3>Usuarios y llave</h3>
+  <div class="regs" id="usr-lista"></div>
+  <h4>Cambiar mi contraseña</h4>
+  <div class="campos">
+    <label class="campo">Nueva contraseña<input type="password" id="usr-pass" autocomplete="new-password"></label>
+    <label class="campo">Repítela<input type="password" id="usr-pass2" autocomplete="new-password"></label>
+  </div>
+  <button type="button" class="btn sec" id="usr-cambiar">Cambiar contraseña</button>
+  <h4>Añadir usuario</h4>
+  <div class="campos">
+    <label class="campo ancho">Correo<input type="email" id="usr-nuevo-email" autocomplete="off"></label>
+    <label class="campo">Contraseña<input type="password" id="usr-nuevo-pass" autocomplete="new-password"></label>
+    <label class="campo">Repítela<input type="password" id="usr-nuevo-pass2" autocomplete="new-password"></label>
+  </div>
+  <button type="button" class="btn sec" id="usr-anadir">Añadir usuario</button>
+  <h4>Renovar la llave de GitHub</h4>
+  <p class="acceso-sub">Cuando caduque, crea una nueva en GitHub y pégala aquí. Después anula la antigua.</p>
+  <label class="campo">Llave nueva<input type="password" id="usr-token" autocomplete="off" spellcheck="false"></label>
+  <button type="button" class="btn sec" id="usr-token-btn">Guardar llave nueva</button>
+  <p id="usr-estado" role="status"></p>
+  <button type="button" class="link" id="usr-cerrar">Cerrar</button>
+</dialog>
+<dialog id="dlg-cargar">
+  <h3>Cargar <span id="dlg-nombre"></span></h3>
+  <p id="dlg-resumen"></p>
+  <div class="dlg-opciones">
+    <button type="button" class="btn" data-accion="sustituir">Sustituir los datos actuales<small>Se verá exactamente lo que hay en el archivo.</small></button>
+    <button type="button" class="btn sec" data-accion="juntar">Juntar con los actuales<small>Se añade lo que falte. Si un registro está en los dos, se queda el más reciente.</small></button>
+  </div>
+  <button type="button" class="link" data-accion="cancelar">Cancelar</button>
+</dialog>
+
+<section class="inicio" id="inicio">
+  <h2>¿Qué vas a imprimir?</h2>
+  <p class="lead">Elige uno. La farmacia y los teléfonos ya van puestos.</p>
+  <div class="tarjetas">
+    <button class="tarjeta" data-modo="peg">
+      <strong>Pegatina del paciente</strong>
+      <span>Nombre del paciente, farmacia, teléfonos y la semana.</span>
+      <div class="muestra"><div class="peg">
+        PACIENTE: <b>NOMBRE APELLIDO</b><br>FARMACIA: GDA. ASUN NOSTI ALÉS<br>TEL.: 971 13 85 21 / 722 52 71 52<br>SEMANA: <b>19/10 AL 25/10</b>
+      </div></div>
+    </button>
+    <button class="tarjeta" data-modo="elab">
+      <strong>Fechas de elaboración</strong>
+      <span>Varias etiquetas iguales por fila. Cada fila, una semana más.</span>
+      <div class="muestra"><div class="rejilla">
+        <div class="eti">FECHA DE<br>ELABORACIÓN<br><b>28/10/26</b><br>Nº 14</div>
+        <div class="eti">FECHA DE<br>ELABORACIÓN<br><b>28/10/26</b><br>Nº 14</div>
+        <div class="eti">FECHA DE<br>ELABORACIÓN<br><b>28/10/26</b><br>Nº 14</div>
+        <div class="eti">FECHA DE<br>ELABORACIÓN<br><b>28/10/26</b><br>Nº 14</div>
+        <div class="eti">FECHA DE<br>ELABORACIÓN<br><b>28/10/26</b><br>Nº 14</div>
+      </div></div>
+    </button>
+    <button class="tarjeta" data-modo="spd">
+      <strong>Registro de preparación SPD</strong>
+      <span>Escanea el DataMatrix de cada caja: CN, lote y caducidad se rellenan solos. Sale como el Anexo G.</span>
+      <div class="muestra"><div class="reg">
+        <div>PACIENTE: <b>NOMBRE APELLIDO</b> · Nº SPD: <b>14</b></div>
+        <div class="th"><span>CN / Medicamento</span><span>Lote</span><span>Caducidad</span><span>Uds.</span></div>
+        <div><span>OMEPRAZOL 20 mg</span><span>B2391</span><span>05/2027</span><span>7</span></div>
+        <div><span>ENALAPRIL 10 mg</span><span>K0716</span><span>11/2027</span><span>14</span></div>
+      </div></div>
+    </button>
+  </div>
+</section>
+
+<details class="copia" id="copia">
+  <summary>Copia de los datos</summary>
+  <p>Todo se guarda solo y cifrado en GitHub, y cada cambio queda en el historial del repositorio privado. Con estos botones puedes descargar una copia completa (sin cifrar: guárdala en un sitio seguro) o cargar una.</p>
+  <button id="btn-exportar" type="button">Exportar</button>
+  <button id="btn-importar" type="button">Importar</button>
+  <input type="file" id="fichero-importar" accept=".json,application/json" class="oculto">
+</details>
+
+<div class="trabajo" id="trabajo">
+  <button class="volver" id="btn-volver" type="button">← Elegir otro documento</button>
+
+  <section class="panel" id="panel-peg">
+    <div class="bloque">
+      <div class="cab"><span class="bola">1</span><div>
+        <h3>¿De qué clientes?</h3>
+        <p>Marca uno o varios. Cada uno lleva su propia etiqueta en la misma página. Si es nuevo, escríbelo y guárdalo.</p>
+      </div></div>
+      <input type="text" id="buscar" placeholder="Buscar o escribir un paciente nuevo" autocomplete="off">
+      <div class="atajos" style="margin-top:10px">
+        <button type="button" class="atajo" id="btn-todos">Marcar todos</button>
+        <button type="button" class="atajo" id="btn-ninguno">Quitar marcas</button>
+      </div>
+      <div class="lista-pac" id="lista-pac"></div>
+    </div>
+
+    <div class="bloque">
+      <div class="cab"><span class="bola">2</span><div>
+        <h3>¿Qué semana lleva esta etiqueta?</h3>
+        <p>Pulsa solo el primer día. Puedes repetir el paso con otra semana: cada cliente tendrá las suyas, todas en la misma página.</p>
+      </div></div>
+      <div class="atajos">
+        <button type="button" class="atajo" id="atajo-esta">Esta semana</button>
+        <button type="button" class="atajo" id="atajo-siguiente">La semana que viene</button>
+      </div>
+      <div class="cal" id="cal-semana"></div>
+      <div class="frase" id="frase-semana"></div>
+    </div>
+
+    <div class="bloque">
+      <div class="cab"><span class="bola">3</span><div>
+        <h3>¿Cuántas quieres?</h3>
+        <p id="ayuda-cantidad">Con 1 y 1 sale una sola pegatina.</p>
+      </div></div>
+      <div class="dos">
+        <div>
+          <div class="mini-etiq">Semanas seguidas</div>
+          <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><input id="semanas" type="number" min="1" max="12" value="1"><button type="button" data-d="1" aria-label="Más">+</button></div>
+        </div>
+        <div>
+          <div class="mini-etiq">Copias de cada semana</div>
+          <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><input id="copias" type="number" min="1" max="30" value="1"><button type="button" data-d="1" aria-label="Más">+</button></div>
+        </div>
+      </div>
+      <button class="btn ancho" id="btn-poner" type="button">Poner en la página</button>
+    </div>
+
+    <div class="bloque" id="bloque-hoja">
+      <div class="cab"><span class="bola">4</span><div>
+        <h3>Etiquetas de esta página</h3>
+        <p>Aquí va cada cliente con su semana. Quita la que no quieras. Si no caben en una hoja, salen en la siguiente.</p>
+      </div></div>
+      <div class="en-hoja" id="lista-hoja"></div>
+    </div>
+  </section>
+
+  <section class="panel oculto" id="panel-elab">
+    <div class="bloque">
+      <div class="cab"><span class="bola">1</span><div>
+        <h3>Número de la primera fila</h3>
+        <p id="info-ultimo"></p>
+      </div></div>
+      <div class="stepper"><button type="button" data-d="-1" aria-label="Menos">−</button><input id="num-inicial" type="number" min="1" max="9999" value="27"><button type="button" data-d="1" aria-label="Más">+</button></div>
+    </div>
+    <div class="bloque">
+      <div class="cab"><span class="bola">2</span><div>
+        <h3>Fecha de la primera fila</h3>
+        <p>Las filas de debajo suman 7 días y un número, solas.</p>
+      </div></div>
+      <div class="cal" id="cal-elab"></div>
+    </div>
+    <div class="bloque">
+      <div class="cab"><span class="bola">3</span><div>
+        <h3>Cómo de grande es la hoja</h3>
+        <p>Tal como está, cabe en un A4: 13 filas y 5 columnas.</p>
+      </div></div>
+      <div class="dos">
+        <div>
+          <div class="mini-etiq">Filas</div>
+          <div class="stepper"><button type="button" data-d="-1">−</button><input id="filas" type="number" min="1" max="60" value="13"><button type="button" data-d="1">+</button></div>
+        </div>
+        <div>
+          <div class="mini-etiq">Columnas</div>
+          <div class="stepper"><button type="button" data-d="-1">−</button><input id="columnas" type="number" min="1" max="8" value="5"><button type="button" data-d="1">+</button></div>
+        </div>
+      </div>
+      <label class="interruptor"><input type="checkbox" id="lineas-corte"> Marcar por dónde cortar</label>
+      <div class="frase" id="frase-elab"></div>
+    </div>
+  </section>
+
+  <section class="panel oculto" id="panel-spd">
+    <div class="bloque">
+      <div class="cab"><span class="bola">1</span><div>
+        <h3>¿De qué paciente es el SPD?</h3>
+        <p>Si ya le hiciste uno, se carga su medicación de la última vez. Solo hay que volver a escanear las cajas.</p>
+      </div></div>
+      <input type="text" id="buscar-spd" placeholder="Buscar o escribir un paciente nuevo" autocomplete="off">
+      <div class="lista-pac" id="lista-pac-spd"></div>
+    </div>
+
+    <div class="bloque">
+      <div class="cab"><span class="bola">2</span><div>
+        <h3>Datos del SPD</h3>
+        <p id="ayuda-nspd">El Nº SPD sale de las etiquetas de elaboración.</p>
+      </div></div>
+      <div class="campos">
+        <label class="campo">Nº SPD<input type="number" id="spd-num" min="1" max="9999"></label>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <div class="cab"><span class="bola">3</span><div>
+        <h3>Medicamentos</h3>
+        <p>Escanea el DataMatrix de cada caja. Si el medicamento ya estaba, se actualizan el lote y la caducidad. Si es nuevo, se añade.</p>
+      </div></div>
+      <label class="escaner">
+        <b>Escanea aquí</b>
+        <input type="text" id="escaneo" autocomplete="off" spellcheck="false" placeholder="Haz clic aquí y pasa el lector por la caja">
+        <span class="leido" id="leido"></span>
+      </label>
+      <div class="meds" id="meds"></div>
+      <div class="acciones">
+        <button type="button" class="atajo" id="btn-med-mano">+ Añadir a mano</button>
+      </div>
+    </div>
+
+    <div class="bloque">
+      <div class="cab"><span class="bola">4</span><div>
+        <h3>Guardar</h3>
+        <p>Al imprimir o descargar el PDF también se guarda solo.</p>
+      </div></div>
+      <div class="acciones" style="margin-top:0">
+        <button type="button" class="btn" id="btn-guardar-spd">Guardar registro</button>
+        <button type="button" class="btn sec" id="btn-nuevo-spd">Empezar otro de este paciente</button>
+      </div>
+      <h3 style="font-size:15px;margin:18px 0 8px" id="titulo-regs">Registros guardados</h3>
+      <div class="regs" id="regs"></div>
+    </div>
+  </section>
+
+  <aside class="lado">
+    <h2>Así se verá al imprimir</h2>
+    <div class="paginador">
+      <button type="button" id="pag-ant" aria-label="Página anterior">‹</button>
+      <span id="pag-texto"></span>
+      <button type="button" id="pag-sig" aria-label="Página siguiente">›</button>
+    </div>
+    <div class="barra" id="barra">
+      <div class="texto" id="barra-texto"></div>
+      <button class="btn" id="btn-imprimir" type="button">Imprimir</button>
+      <button class="btn sec" id="btn-descargar" type="button">Descargar PDF</button>
+      <button class="btn sec" id="btn-anadir" type="button">Poner en la página</button>
+    </div>
+    <div class="papel" id="papel"></div>
+    <p class="pie">Al imprimir, deja el tamaño en <b>100 %</b> (sin «ajustar a la página»).</p>
+  </aside>
+</div>
+
+<div class="toast" id="toast"></div>
+<iframe id="impresora" title="Impresión"></iframe>
+
+<script>
+"use strict";
+
+const FARMACIA = "GDA. ASUN NOSTI ALÉS";
+const TELEFONO = "971 13 85 21 / 722 52 71 52";
+const DATOS_INICIALES = {
+  pacientes: [],
+  ultimaElaboracion: 0,
+  ultimaFechaElaboracion: "",
+  catalogo: {},      // CN -> nombre del medicamento
+  planes: {},        // paciente -> medicación de su último SPD
+  registrosSPD: [],  // registros guardados (Anexo G)
+  firmasSPD: {},     // (ya no se usa)
+  pacientesCambios: {},  // nombre -> { estado: "alta" | "baja", ts }
+  registrosBorrados: {}, // id del registro -> ts del borrado
+  planesTs: {}           // paciente -> ts del plan
+};
+
+const pad = n => String(n).padStart(2, "0");
+const aIso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const deIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const sumarDias = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const ddmm = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+const ddmmaa = d => `${ddmm(d)}/${String(d.getFullYear()).slice(-2)}`;
+const mismoDia = (a, b) => !!a && !!b && aIso(a) === aIso(b);
+const hoy = () => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); };
+const lunesDe = d => sumarDias(d, -((d.getDay() + 6) % 7));
+const textoSemana = inicio => `${ddmm(inicio)} AL ${ddmm(sumarDias(inicio, 6))}`;
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $ = id => document.getElementById(id);
+const escHtml = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const normalizarNombre = s => s.trim().replace(/\s+/g, " ").toLocaleUpperCase("es");
+const entero = (id, min, max, def) => Math.min(max, Math.max(min, parseInt($(id).value) || def));
+
+let datos = completarDatos({});   // se llena al entrar, desde GitHub
+function guardarDatos(sustituir = false) {
+  programarSync(sustituir);
+}
+function marcarPaciente(nombre, estado) {
+  datos.pacientesCambios = datos.pacientesCambios || {};
+  datos.pacientesCambios[nombre] = { estado, ts: Date.now() };
+}
+
+/* ============================================================
+   DATOS EN GITHUB (versión web)
+   - Repositorio público (esta página): usuarios.json con los «cofres» cifrados.
+   - Repositorio privado: los datos, cifrados, en datos/nucleo.enc.json
+     y un fichero por registro en datos/registros/<id>.enc.json.
+   Cifrado: AES-256-GCM. Clave de cada usuario: PBKDF2-SHA-512 a partir de su contraseña.
+   Las contraseñas no se guardan en ningún sitio.
+   ============================================================ */
+const REPO_PAGINA = "paye3/farmacia-spd";
+const REPO_DATOS = "paye3/Farmacia";
+const FICHERO_USUARIOS = "usuarios.json";
+const RUTA_NUCLEO = "datos/nucleo.enc.json";
+const RUTA_REGISTROS = "datos/registros/";
+const ITERACIONES = 210000;
+const API = "https://api.github.com";
+
+/* ---------- Cifrado ---------- */
+const cod = new TextEncoder(), decod = new TextDecoder();
+const aB64 = buf => { const b = new Uint8Array(buf); let s = ""; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const aleatorio = n => crypto.getRandomValues(new Uint8Array(n));
+async function sha512Hex(texto) {
+  const h = await crypto.subtle.digest("SHA-512", cod.encode(texto));
+  return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+const huellaUsuario = email => sha512Hex("farmacia-spd:" + String(email).trim().toLowerCase());
+async function claveDeContrasena(pass, sal, iter = ITERACIONES) {
+  const base = await crypto.subtle.importKey("raw", cod.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-512", salt: sal, iterations: iter }, base,
+    { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+const importarMaestra = raw => crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+async function cifrar(clave, bytes, contexto) {
+  const iv = aleatorio(12);
+  const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: cod.encode(contexto) }, clave, bytes);
+  return { iv: aB64(iv), ct: aB64(ct) };
+}
+async function descifrar(clave, caja, contexto) {
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(caja.iv), additionalData: cod.encode(contexto) }, clave, deB64(caja.ct)));
+}
+const cifrarJson = async (clave, obj, ctx) => cifrar(clave, cod.encode(JSON.stringify(obj)), ctx);
+const descifrarJson = async (clave, caja, ctx) => JSON.parse(decod.decode(await descifrar(clave, caja, ctx)));
+async function crearCofre(email, pass, maestraRaw) {
+  const sal = aleatorio(16);
+  const k = await claveDeContrasena(pass, sal);
+  return { sal: aB64(sal), iter: ITERACIONES, ...(await cifrar(k, maestraRaw, "cofre")) };
+}
+async function abrirCofre(cofre, pass) {
+  const k = await claveDeContrasena(pass, deB64(cofre.sal), cofre.iter || ITERACIONES);
+  return descifrar(k, cofre, "cofre");   // falla si la contraseña no es la buena
+}
+
+/* ---------- API de GitHub ---------- */
+const sesion = { token: "", maestra: null, maestraRaw: null, huella: "", email: "", usuarios: null, shaUsuarios: "", rama: "main" };
+function cabeceras(extra = {}) {
+  const h = { "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...extra };
+  if (sesion.token) h.Authorization = "Bearer " + sesion.token;
+  return h;
+}
+async function gh(metodo, ruta, cuerpo, extra) {
+  const res = await fetch(API + ruta, { method: metodo, headers: cabeceras(extra), cache: "no-store",
+    body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+  if (res.status === 304) return { status: 304 };
+  let j = null;
+  try { j = await res.json(); } catch (e) { /* sin cuerpo */ }
+  if (!res.ok) { const err = new Error((j && j.message) || ("HTTP " + res.status)); err.status = res.status; throw err; }
+  return { status: res.status, json: j, etag: res.headers.get("ETag") };
+}
+const b64Texto = s => aB64(cod.encode(s));
+const textoB64 = s => decod.decode(deB64(String(s).replace(/\s/g, "")));
+async function leerFicheroRepo(repo, ruta, etag) {
+  try {
+    const r = await gh("GET", `/repos/${repo}/contents/${ruta}`, null, etag ? { "If-None-Match": etag } : {});
+    if (r.status === 304) return { sinCambios: true };
+    let txt = r.json.content ? textoB64(r.json.content) : "";
+    if (!txt && r.json.size) {   // ficheros de más de 1 MB
+      const raw = await fetch(API + `/repos/${repo}/contents/${ruta}`, { headers: cabeceras({ Accept: "application/vnd.github.raw+json" }), cache: "no-store" });
+      txt = await raw.text();
+    }
+    return { sha: r.json.sha, txt, etag: r.etag };
+  } catch (e) { if (e.status === 404) return null; throw e; }
+}
+async function escribirFicheroRepo(repo, ruta, txt, sha, mensaje) {
+  const r = await gh("PUT", `/repos/${repo}/contents/${ruta}`, { message: mensaje, content: b64Texto(txt), ...(sha ? { sha } : {}) });
+  return r.json.content.sha;
+}
+async function borrarFicheroRepo(repo, ruta, sha, mensaje) {
+  await gh("DELETE", `/repos/${repo}/contents/${ruta}`, { message: mensaje, sha });
+}
+const esConflicto = e => e && (e.status === 409 || e.status === 422);
+
+/* ---------- Usuarios (usuarios.json en el repositorio público) ---------- */
+async function leerUsuarios() {
+  // Primero la API (siempre al día); si falla, el fichero publicado en la página
+  try {
+    const f = await leerFicheroRepo(REPO_PAGINA, FICHERO_USUARIOS);
+    if (f) { sesion.shaUsuarios = f.sha; return JSON.parse(f.txt); }
+    if (f === null) return null;
+  } catch (e) { /* límite de la API sin sesión: se usa la copia publicada */ }
+  const res = await fetch(FICHERO_USUARIOS + "?v=" + Date.now(), { cache: "no-store" });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error("No se puede leer la lista de usuarios");
+  return res.json();
+}
+async function guardarUsuarios(u, mensaje) {
+  const actual = await leerFicheroRepo(REPO_PAGINA, FICHERO_USUARIOS);
+  sesion.shaUsuarios = await escribirFicheroRepo(REPO_PAGINA, FICHERO_USUARIOS, JSON.stringify(u, null, 1), actual && actual.sha, mensaje);
+  sesion.usuarios = u;
+}
+async function listaEmails() {
+  return sesion.usuarios.lista ? descifrarJson(sesion.maestra, sesion.usuarios.lista, "lista") : {};
+}
+
+/* ---------- Estado de la sincronización ---------- */
+const sync = { pendiente: false, guardando: false, sustituir: false, temporizador: null, cola: Promise.resolve(),
+  shaNucleo: "", etagNucleo: "", shas: {}, sucios: new Set(), ultimo: null, error: "", progreso: "" };
+const rutaRegistro = id => RUTA_REGISTROS + id + ".enc.json";
+function ligero(r) {
+  return { id: r.id, paciente: r.paciente, fecha: r.fecha, nSpd: r.nSpd, nMeds: r.meds ? r.meds.length : (r.nMeds || 0), actualizado: r.actualizado || 0, ligero: true };
+}
+function nucleoDe(d) {
+  const { registrosSPD, ...resto } = d;
+  return { ...resto, registrosIndice: registrosSPD.map(ligero).map(({ ligero, ...x }) => x) };
+}
+function datosDeNucleo(n) {
+  const { registrosIndice, ...resto } = n || {};
+  return completarDatos({ ...resto, registrosSPD: (registrosIndice || []).map(x => ({ ...x, ligero: true })) });
+}
+function marcarRegistro(id) { sync.sucios.add(id); }
+
+function completarDatos(d) {
+  const r = Object.assign(JSON.parse(JSON.stringify(DATOS_INICIALES)), d || {});
+  for (const k of ["catalogo", "planes", "pacientesCambios", "registrosBorrados", "planesTs"]) if (!r[k] || typeof r[k] !== "object") r[k] = {};
+  if (!Array.isArray(r.pacientes)) r.pacientes = [];
+  if (!Array.isArray(r.registrosSPD)) r.registrosSPD = [];
+  return r;
+}
+// a = lo que hay en GitHub, b = lo de este dispositivo. Gana siempre el cambio más reciente.
+function unirDatos(a, b) {
+  a = completarDatos(a); b = completarDatos(b);
+  const r = Object.assign({}, a, b);
+  const cambios = { ...a.pacientesCambios };
+  for (const [n, c] of Object.entries(b.pacientesCambios)) if (!cambios[n] || c.ts >= cambios[n].ts) cambios[n] = c;
+  r.pacientesCambios = cambios;
+  r.pacientes = [...new Set([...a.pacientes, ...b.pacientes])].filter(n => !cambios[n] || cambios[n].estado !== "baja");
+  r.catalogo = { ...a.catalogo, ...b.catalogo };
+  const borrados = { ...a.registrosBorrados };
+  for (const [id, ts] of Object.entries(b.registrosBorrados)) borrados[id] = Math.max(borrados[id] || 0, ts);
+  r.registrosBorrados = borrados;
+  const porId = new Map();
+  for (const x of [...a.registrosSPD, ...b.registrosSPD]) {
+    const y = porId.get(x.id);
+    const tx = x.actualizado || 0, ty = y ? (y.actualizado || 0) : -1;
+    if (!y || tx > ty || (tx === ty && !x.ligero)) porId.set(x.id, x);
+  }
+  r.registrosSPD = [...porId.values()].filter(x => !(borrados[x.id] >= (x.actualizado || 0)));
+  r.planes = { ...a.planes }; r.planesTs = { ...a.planesTs };
+  for (const [p, plan] of Object.entries(b.planes)) {
+    const tb = b.planesTs[p] || 0, ta = a.planesTs[p] || 0;
+    if (!(p in r.planes) || tb >= ta) { r.planes[p] = plan; r.planesTs[p] = tb; }
+  }
+  const usarA = (a.ultimaElaboracion || 0) > (b.ultimaElaboracion || 0);
+  r.ultimaElaboracion = usarA ? a.ultimaElaboracion : b.ultimaElaboracion;
+  r.ultimaFechaElaboracion = usarA ? a.ultimaFechaElaboracion : b.ultimaFechaElaboracion;
+  return r;
+}
+
+/* ---------- Leer y escribir los datos cifrados ---------- */
+async function leerNucleo(etag) {
+  const f = await leerFicheroRepo(REPO_DATOS, RUTA_NUCLEO, etag);
+  if (!f || f.sinCambios) return f;
+  return { sha: f.sha, etag: f.etag, datos: datosDeNucleo(await descifrarJson(sesion.maestra, JSON.parse(f.txt), RUTA_NUCLEO)) };
+}
+async function cargarRegistro(id) {
+  const ruta = rutaRegistro(id);
+  const f = await leerFicheroRepo(REPO_DATOS, ruta);
+  if (!f) return null;
+  sync.shas[ruta] = f.sha;
+  return descifrarJson(sesion.maestra, JSON.parse(f.txt), ruta);
+}
+async function cargarTodosRegistros() {
+  const ligeros = datos.registrosSPD.filter(r => r.ligero);
+  for (let i = 0; i < ligeros.length; i++) {
+    sync.progreso = `Descargando registros ${i + 1}/${ligeros.length}…`; pintarEstadoDatos();
+    const full = await cargarRegistro(ligeros[i].id);
+    if (full) { const k = datos.registrosSPD.findIndex(x => x.id === full.id); if (k >= 0) datos.registrosSPD[k] = full; }
+  }
+  sync.progreso = ""; pintarEstadoDatos();
+}
+const esperar = ms => new Promise(r => setTimeout(r, ms));
+async function escribirRegistro(r) {
+  const ruta = rutaRegistro(r.id);
+  const { ligero: _l, ...limpio } = r;
+  const txt = JSON.stringify(await cifrarJson(sesion.maestra, limpio, ruta));
+  for (let intento = 0; intento < 3; intento++) {
+    try {
+      sync.shas[ruta] = await escribirFicheroRepo(REPO_DATOS, ruta, txt, sync.shas[ruta], "Actualiza registro SPD");
+      return;
+    } catch (e) {
+      if (!esConflicto(e)) throw e;
+      const remoto = await cargarRegistro(r.id);     // otro dispositivo lo ha cambiado
+      if (remoto && (remoto.actualizado || 0) > (r.actualizado || 0)) {
+        const k = datos.registrosSPD.findIndex(x => x.id === r.id);
+        if (k >= 0) datos.registrosSPD[k] = remoto;
+        return;
+      }
+    }
+  }
+  throw new Error("no se ha podido guardar un registro");
+}
+async function sincronizar() {
+  if (!sesion.maestra) return;
+  const sustituir = sync.sustituir;
+  sync.pendiente = false; sync.sustituir = false; sync.guardando = true; sync.error = "";
+  pintarEstadoDatos();
+  try {
+    // 1. Registros cambiados
+    const sucios = [...sync.sucios]; sync.sucios.clear();
+    for (let i = 0; i < sucios.length; i++) {
+      const r = datos.registrosSPD.find(x => x.id === sucios[i]);
+      if (!r || r.ligero) continue;
+      if (sucios.length > 3) { sync.progreso = `Guardando registros ${i + 1}/${sucios.length}…`; pintarEstadoDatos(); }
+      try { await escribirRegistro(r); }
+      catch (e) { sync.sucios.add(r.id); throw e; }
+      if (sucios.length > 10) await esperar(900);   // GitHub limita las escrituras seguidas
+    }
+    sync.progreso = "";
+    // 2. Núcleo (pacientes, catálogo, planes, índice de registros)
+    for (let intento = 0; ; intento++) {
+      try {
+        const txt = JSON.stringify(await cifrarJson(sesion.maestra, nucleoDe(datos), RUTA_NUCLEO));
+        sync.shaNucleo = await escribirFicheroRepo(REPO_DATOS, RUTA_NUCLEO, txt, sync.shaNucleo, "Actualiza datos");
+        sync.etagNucleo = "";
+        break;
+      } catch (e) {
+        if (!esConflicto(e) || intento >= 3) throw e;
+        const remoto = await leerNucleo();             // otro dispositivo ha guardado: se juntan
+        if (remoto) {
+          sync.shaNucleo = remoto.sha;
+          if (!sustituir) { datos = unirDatos(remoto.datos, datos); refrescarTodo(); }
+        }
+      }
+    }
+    // 3. Ficheros de registros borrados
+    for (const [id] of Object.entries(datos.registrosBorrados)) {
+      const ruta = rutaRegistro(id);
+      if (!(ruta in sync.shas)) continue;
+      try { await borrarFicheroRepo(REPO_DATOS, ruta, sync.shas[ruta], "Borra registro SPD"); }
+      catch (e) { if (e.status !== 404 && !esConflicto(e)) throw e; }
+      delete sync.shas[ruta];
+    }
+    sync.ultimo = new Date();
+  } catch (e) {
+    sync.error = e.status === 401 ? "la llave de GitHub ha caducado o no es válida" : (e.message || "error desconocido");
+    sync.progreso = "";
+  }
+  sync.guardando = false;
+  pintarEstadoDatos();
+}
+function programarSync(sustituir = false) {
+  if (sustituir) sync.sustituir = true;
+  if (!sesion.maestra) return;
+  sync.pendiente = true;
+  pintarEstadoDatos();
+  clearTimeout(sync.temporizador);
+  sync.temporizador = setTimeout(() => { sync.cola = sync.cola.then(sincronizar); }, 1200);
+}
+// Trae los cambios de otros dispositivos (al volver a la página y cada minuto)
+function comprobarCambios() {
+  if (!sesion.maestra || sync.pendiente || sync.guardando || document.hidden) return;
+  sync.cola = sync.cola.then(async () => {
+    try {
+      const r = await leerNucleo(sync.etagNucleo);
+      if (!r || r.sinCambios) return;
+      sync.etagNucleo = r.etag || "";
+      if (r.sha === sync.shaNucleo) return;
+      sync.shaNucleo = r.sha;
+      datos = unirDatos(r.datos, datos);
+      refrescarTodo();
+      aviso("Datos actualizados con los cambios de otro dispositivo.");
+    } catch (e) { if (e.status === 401) { sync.error = "la llave de GitHub ha caducado o no es válida"; pintarEstadoDatos(); } }
+  });
+}
+function refrescarTodo() {
+  ordenarPacientes();
+  if (modo !== "elab") prepararElaboracion();
+  if (modo) actualizar();
+}
+function pintarEstadoDatos() {
+  const caja = $("estado-datos"), txt = $("estado-datos-texto");
+  let clase = "ok", texto;
+  if (sync.error) { clase = "mal"; texto = `No se ha podido guardar en GitHub: ${sync.error}. No cierres la página; pulsa «Reintentar».`; }
+  else if (sync.progreso) { clase = ""; texto = sync.progreso; }
+  else if (sync.guardando || sync.pendiente) { clase = ""; texto = "Guardando…"; }
+  else texto = `Sesión: ${sesion.email || "—"}` + (sync.ultimo ? ` · guardado a las ${pad(sync.ultimo.getHours())}:${pad(sync.ultimo.getMinutes())}` : " · datos al día");
+  caja.className = "estado-datos" + (clase ? " " + clase : "");
+  txt.textContent = texto;
+  $("btn-reintentar").classList.toggle("oculto", !sync.error);
+}
+$("btn-reintentar").addEventListener("click", () => { sync.error = ""; programarSync(); });
+addEventListener("focus", comprobarCambios);
+document.addEventListener("visibilitychange", comprobarCambios);
+setInterval(comprobarCambios, 60000);
+addEventListener("beforeunload", e => { if (sync.pendiente || sync.guardando || sync.sucios.size || sync.error) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- Entrar, salir y sesión ---------- */
+const CLAVE_SESION = "farmacia-spd-sesion";
+function mostrarAcceso(que) {
+  document.body.classList.toggle("sin-sesion", !!que);
+  $("form-login").classList.toggle("oculto", que !== "login");
+  $("form-config").classList.toggle("oculto", que !== "config");
+  $("acceso-cargando").classList.toggle("oculto", que !== "cargando");
+}
+async function empezarSesion(u, huella, maestraRaw, email) {
+  sesion.usuarios = u;
+  sesion.huella = huella;
+  sesion.maestraRaw = maestraRaw;
+  sesion.maestra = await importarMaestra(maestraRaw);
+  sesion.token = decod.decode(await descifrar(sesion.maestra, u.token, "token"));
+  if (!email) { try { email = (await listaEmails())[huella] || ""; } catch (e) { email = ""; } }
+  sesion.email = email;
+  try { sessionStorage.setItem(CLAVE_SESION, JSON.stringify({ huella, m: aB64(maestraRaw), email })); } catch (e) { /* sin sessionStorage */ }
+  mostrarAcceso("cargando");
+  $("acceso-cargando").textContent = "Cargando los datos…";
+  const repo = await gh("GET", `/repos/${REPO_DATOS}`);
+  sesion.rama = repo.json.default_branch || "main";
+  // shas de los ficheros que ya existen
+  sync.shas = {};
+  try {
+    const arbol = await gh("GET", `/repos/${REPO_DATOS}/git/trees/${sesion.rama}?recursive=1`);
+    for (const x of arbol.json.tree || []) if (x.type === "blob" && x.path.startsWith(RUTA_REGISTROS)) sync.shas[x.path] = x.sha;
+  } catch (e) { if (e.status !== 404 && e.status !== 409) throw e; }
+  const n = await leerNucleo();
+  if (n) { datos = n.datos; sync.shaNucleo = n.sha; sync.etagNucleo = n.etag || ""; }
+  else { datos = completarDatos({}); sync.shaNucleo = ""; }
+  reg = null;
+  mostrarAcceso(null);
+  refrescarTodo();
+  pintarEstadoDatos();
+}
+async function iniciarSesionGuardada(u) {
+  let s = null;
+  try { s = JSON.parse(sessionStorage.getItem(CLAVE_SESION)); } catch (e) { /* nada */ }
+  if (!s || !u.usuarios[s.huella]) return false;
+  try { await empezarSesion(u, s.huella, deB64(s.m), s.email); return true; }
+  catch (e) { sessionStorage.removeItem(CLAVE_SESION); return false; }
+}
+function cerrarSesion() {
+  try { sessionStorage.removeItem(CLAVE_SESION); } catch (e) { /* nada */ }
+  Object.assign(sesion, { token: "", maestra: null, maestraRaw: null, huella: "", email: "" });
+  datos = completarDatos({}); reg = null;
+  location.reload();
+}
+$("btn-salir").addEventListener("click", () => {
+  if ((sync.pendiente || sync.guardando || sync.sucios.size) && !confirm("Todavía se está guardando. ¿Salir igualmente?")) return;
+  cerrarSesion();
+});
+$("form-login").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("login-email").value.trim().toLowerCase(), pass = $("login-pass").value;
+  $("login-error").textContent = "";
+  $("btn-entrar").disabled = true; $("btn-entrar").textContent = "Comprobando…";
+  try {
+    const u = sesion.usuarios || await leerUsuarios();
+    const huella = await huellaUsuario(email);
+    const cofre = u && u.usuarios[huella];
+    let raw = null;
+    if (cofre) { try { raw = await abrirCofre(cofre, pass); } catch (err) { raw = null; } }
+    if (!raw) { $("login-error").textContent = "Correo o contraseña incorrectos."; return; }
+    $("login-pass").value = "";
+    await empezarSesion(u, huella, raw, email);
+  } catch (err) {
+    mostrarAcceso("login");
+    $("login-error").textContent = err.status === 401
+      ? "La llave de GitHub ha caducado o se ha anulado. Hay que crear una nueva (ver «Renovar llave»)."
+      : "No se ha podido entrar: " + (err.message || "error de conexión") + ".";
+  } finally {
+    $("btn-entrar").disabled = false; $("btn-entrar").textContent = "Entrar";
+  }
+});
+
+/* ---------- Configuración inicial (solo si todavía no hay usuarios) ---------- */
+function filaUsuarioCfg() {
+  const div = document.createElement("div");
+  div.className = "cfg-usuario";
+  div.innerHTML = `<label class="campo">Correo<input type="email" class="cfg-email" autocomplete="off"></label>
+    <label class="campo">Contraseña (12 caracteres o más)<input type="password" class="cfg-pass" autocomplete="new-password"></label>
+    <label class="campo">Repite la contraseña<input type="password" class="cfg-pass2" autocomplete="new-password"></label>`;
+  $("cfg-usuarios").appendChild(div);
+}
+$("cfg-mas").addEventListener("click", filaUsuarioCfg);
+function validarUsuario(email, p1, p2) {
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return `«${email || "(vacío)"}» no es un correo válido.`;
+  if (p1.length < 12) return `La contraseña de ${email} es demasiado corta (mínimo 12 caracteres).`;
+  if (p1 !== p2) return `Las dos contraseñas de ${email} no coinciden.`;
+  return "";
+}
+async function comprobarToken(token) {
+  const viejo = sesion.token; sesion.token = token;
+  try {
+    const d = await gh("GET", `/repos/${REPO_DATOS}`);
+    const p = await gh("GET", `/repos/${REPO_PAGINA}`);
+    if (!d.json.private) throw new Error(`el repositorio ${REPO_DATOS} no es privado`);
+    if (!(d.json.permissions && d.json.permissions.push)) throw new Error(`la llave no puede escribir en ${REPO_DATOS}`);
+    if (!(p.json.permissions && p.json.permissions.push)) throw new Error(`la llave no puede escribir en ${REPO_PAGINA}`);
+  } catch (e) {
+    sesion.token = viejo;
+    if (e.status === 401) throw new Error("la llave no es válida");
+    if (e.status === 404) throw new Error(`la llave no tiene acceso a ${REPO_DATOS} y ${REPO_PAGINA}`);
+    throw e;
+  }
+}
+$("form-config").addEventListener("submit", async e => {
+  e.preventDefault();
+  const salida = $("cfg-estado");
+  const token = $("cfg-token").value.trim();
+  const filas = [...document.querySelectorAll(".cfg-usuario")].map(f => ({
+    email: f.querySelector(".cfg-email").value.trim().toLowerCase(), p1: f.querySelector(".cfg-pass").value, p2: f.querySelector(".cfg-pass2").value
+  })).filter(x => x.email || x.p1);
+  salida.className = "acceso-error";
+  if (!token) { salida.textContent = "Pega la llave de GitHub."; return; }
+  if (!filas.length) { salida.textContent = "Añade al menos un usuario."; return; }
+  for (const f of filas) { const m = validarUsuario(f.email, f.p1, f.p2); if (m) { salida.textContent = m; return; } }
+  let inicial = completarDatos({});
+  const fich = $("cfg-json").files[0];
+  if (fich) {
+    try { const d = JSON.parse(await fich.text()); if (!Array.isArray(d.pacientes)) throw new Error(); inicial = completarDatos(d); }
+    catch (err) { salida.textContent = "El archivo de datos no es un JSON válido de esta página."; return; }
+  }
+  $("btn-crear").disabled = true;
+  salida.className = "acceso-info";
+  try {
+    salida.textContent = "Comprobando la llave…";
+    await comprobarToken(token);
+    if (await leerUsuarios()) throw new Error("ya hay usuarios creados; recarga la página y entra");
+    salida.textContent = "Creando las claves (tarda unos segundos)…";
+    const maestraRaw = aleatorio(32);
+    const maestra = await importarMaestra(maestraRaw);
+    const usuarios = {};
+    const lista = {};
+    for (const f of filas) { const h = await huellaUsuario(f.email); usuarios[h] = await crearCofre(f.email, f.p1, maestraRaw); lista[h] = f.email; }
+    const u = {
+      version: 1, repoDatos: REPO_DATOS, cifrado: "AES-256-GCM, clave por usuario con PBKDF2-SHA-512",
+      token: await cifrar(maestra, cod.encode(token), "token"),
+      lista: await cifrarJson(maestra, lista, "lista"),
+      usuarios
+    };
+    // Datos iniciales cifrados en el repositorio privado
+    sesion.token = token; sesion.maestra = maestra;
+    datos = inicial;
+    const conMeds = datos.registrosSPD.filter(r => r.meds);
+    for (let i = 0; i < conMeds.length; i++) {
+      salida.textContent = `Subiendo registros ${i + 1}/${conMeds.length}…`;
+      conMeds[i].actualizado = conMeds[i].actualizado || Date.now();
+      await escribirRegistro(conMeds[i]);
+      if (conMeds.length > 10) await esperar(900);
+    }
+    salida.textContent = "Guardando los datos…";
+    const previo = await leerFicheroRepo(REPO_DATOS, RUTA_NUCLEO);
+    await escribirFicheroRepo(REPO_DATOS, RUTA_NUCLEO, JSON.stringify(await cifrarJson(maestra, nucleoDe(datos), RUTA_NUCLEO)), previo && previo.sha, "Datos iniciales");
+    salida.textContent = "Guardando los usuarios…";
+    await guardarUsuarios(u, "Crea los usuarios");
+    $("cfg-token").value = "";
+    document.querySelectorAll("#form-config input[type=password]").forEach(i => { i.value = ""; });
+    await empezarSesion(u, await huellaUsuario(filas[0].email), maestraRaw, filas[0].email);
+    aviso("Configuración hecha. Ya podéis entrar con vuestros correos.");
+  } catch (err) {
+    salida.className = "acceso-error";
+    salida.textContent = "No se ha podido configurar: " + (err.message || err) + ".";
+  } finally { $("btn-crear").disabled = false; }
+});
+
+/* ---------- Usuarios y llave (con la sesión abierta) ---------- */
+async function pintarUsuarios() {
+  const lista = await listaEmails();
+  $("usr-lista").innerHTML = Object.keys(sesion.usuarios.usuarios).map(h => {
+    const yo = h === sesion.huella;
+    return `<div class="reg-item${yo ? " actual" : ""}"><span>${escHtml(lista[h] || "(usuario sin correo)")}${yo ? " · tú" : ""}</span>${yo ? "" : `<button type="button" class="x" data-quitar-usr="${h}" title="Quitar usuario" aria-label="Quitar usuario">×</button>`}</div>`;
+  }).join("");
+}
+function mensajeUsr(t, error = false) { const el = $("usr-estado"); el.textContent = t; el.className = error ? "acceso-error" : "acceso-info"; }
+$("btn-usuarios").addEventListener("click", async () => {
+  mensajeUsr("");
+  document.querySelectorAll("#dlg-usuarios input").forEach(i => { i.value = ""; });
+  try { sesion.usuarios = (await leerUsuarios()) || sesion.usuarios; } catch (e) { /* se usa la que hay */ }
+  await pintarUsuarios();
+  $("dlg-usuarios").showModal();
+});
+$("usr-cerrar").addEventListener("click", () => $("dlg-usuarios").close());
+async function cambiarUsuarios(fn, mensaje, ok) {
+  try {
+    mensajeUsr("Guardando…");
+    const u = JSON.parse(JSON.stringify((await leerUsuarios()) || sesion.usuarios));
+    await fn(u);
+    await guardarUsuarios(u, mensaje);
+    await pintarUsuarios();
+    document.querySelectorAll("#dlg-usuarios input").forEach(i => { i.value = ""; });
+    mensajeUsr(ok + " (la página publicada tarda unos minutos en verlo).");
+  } catch (e) { mensajeUsr("No se ha podido: " + (e.message || e) + ".", true); }
+}
+$("usr-cambiar").addEventListener("click", () => {
+  const p1 = $("usr-pass").value, p2 = $("usr-pass2").value;
+  const m = validarUsuario(sesion.email || "x@x.x", p1, p2);
+  if (m) return mensajeUsr(m.replace(/ de \S+@\S+/, ""), true);
+  cambiarUsuarios(async u => { u.usuarios[sesion.huella] = await crearCofre(sesion.email, p1, sesion.maestraRaw); },
+    "Cambia una contraseña", "Contraseña cambiada");
+});
+$("usr-anadir").addEventListener("click", () => {
+  const email = $("usr-nuevo-email").value.trim().toLowerCase(), p1 = $("usr-nuevo-pass").value, p2 = $("usr-nuevo-pass2").value;
+  const m = validarUsuario(email, p1, p2);
+  if (m) return mensajeUsr(m, true);
+  cambiarUsuarios(async u => {
+    const h = await huellaUsuario(email);
+    u.usuarios[h] = await crearCofre(email, p1, sesion.maestraRaw);
+    const lista = u.lista ? await descifrarJson(sesion.maestra, u.lista, "lista") : {};
+    lista[h] = email;
+    u.lista = await cifrarJson(sesion.maestra, lista, "lista");
+  }, "Añade un usuario", `Usuario ${email} añadido`);
+});
+$("usr-lista").addEventListener("click", e => {
+  const b = e.target.closest("[data-quitar-usr]");
+  if (!b || !confirm("¿Quitar este usuario? Ya no podrá entrar con su contraseña.")) return;
+  const h = b.dataset.quitarUsr;
+  cambiarUsuarios(async u => {
+    delete u.usuarios[h];
+    const lista = u.lista ? await descifrarJson(sesion.maestra, u.lista, "lista") : {};
+    delete lista[h];
+    u.lista = await cifrarJson(sesion.maestra, lista, "lista");
+  }, "Quita un usuario", "Usuario quitado");
+});
+$("usr-token-btn").addEventListener("click", async () => {
+  const token = $("usr-token").value.trim();
+  if (!token) return mensajeUsr("Pega la llave nueva.", true);
+  try { mensajeUsr("Comprobando la llave…"); await comprobarToken(token); }
+  catch (e) { return mensajeUsr("La llave nueva no sirve: " + e.message + ".", true); }
+  cambiarUsuarios(async u => { u.token = await cifrar(sesion.maestra, cod.encode(token), "token"); },
+    "Renueva la llave", "Llave renovada");
+  sesion.token = token;
+});
+
+async function iniciarWeb() {
+  mostrarAcceso("cargando");
+  if (!window.crypto || !crypto.subtle) { $("acceso-cargando").textContent = "Este navegador no puede cifrar los datos. Usa Chrome, Edge, Firefox o Safari actualizados."; return; }
+  let u;
+  try { u = await leerUsuarios(); }
+  catch (e) { $("acceso-cargando").textContent = "No hay conexión con GitHub. Comprueba internet y recarga la página."; return; }
+  if (!u) { filaUsuarioCfg(); filaUsuarioCfg(); mostrarAcceso("config"); return; }
+  sesion.usuarios = u;
+  if (await iniciarSesionGuardada(u)) return;
+  mostrarAcceso("login");
+  $("login-email").focus();
+}
+function aviso(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("ver");
+  clearTimeout(aviso.temp); aviso.temp = setTimeout(() => t.classList.remove("ver"), 2800);
+}
+
+/* ============================================================
+   PDF
+   ============================================================ */
+const PT_MM = 72 / 25.4;
+const A4 = { w: 210, h: 297 };
+const ANCHOS = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+  556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,
+  722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,
+  222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN_ANSI_EXTRA = { 0x20AC: 0x80, 0x2018: 0x91, 0x2019: 0x92, 0x201C: 0x93, 0x201D: 0x94, 0x2013: 0x96, 0x2014: 0x97 };
+
+function aWinAnsi(texto) {
+  let r = "";
+  for (const ch of texto) {
+    let c = ch.codePointAt(0);
+    if (WIN_ANSI_EXTRA[c]) c = WIN_ANSI_EXTRA[c];
+    else if (c > 255 || (c >= 0x7F && c < 0xA0)) c = 63;
+    r += String.fromCharCode(c);
+  }
+  return r;
+}
+function anchoCaracter(c) {
+  if (c >= 32 && c <= 126) return ANCHOS[c - 32];
+  if (c === 0xA0) return 278;
+  if (c === 0xBA) return 365;
+  if (c === 0xAA) return 370;
+  if (c === 0xB7) return 278;
+  if (c >= 0xC0) {
+    const base = String.fromCharCode(c).normalize("NFD").charCodeAt(0);
+    if (base >= 32 && base <= 126) return ANCHOS[base - 32];
+  }
+  return 556;
+}
+function anchoTexto(texto, tam, negrita = false) {
+  let w = 0;
+  for (const ch of aWinAnsi(texto)) w += anchoCaracter(ch.charCodeAt(0));
+  return w * tam / 1000 * (negrita ? 1.07 : 1);
+}
+const num = v => (Math.round(v * 100) / 100).toString();
+const escapar = s => s.replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+
+class DocumentoPdf {
+  constructor() { this.paginas = []; }
+  nuevaPagina() { this.ops = ["0.5 w 0 0 0 RG 0 0 0 rg"]; this.paginas.push(this.ops); }
+  rect(x, y, w, h) {
+    this.ops.push(`${num(x * PT_MM)} ${num((A4.h - y - h) * PT_MM)} ${num(w * PT_MM)} ${num(h * PT_MM)} re S`);
+  }
+  rectDiscontinuo(x, y, w, h) {
+    this.ops.push("q 0.7 0.7 0.7 RG 0.3 w [2 2] 0 d");
+    this.rect(x, y, w, h);
+    this.ops.push("Q");
+  }
+  rectRelleno(x, y, w, h) {
+    this.ops.push(`q 0.92 g ${num(x * PT_MM)} ${num((A4.h - y - h) * PT_MM)} ${num(w * PT_MM)} ${num(h * PT_MM)} re f Q`);
+  }
+  linea(x1, y1, x2, y2) {
+    this.ops.push(`q 0.3 w ${num(x1 * PT_MM)} ${num((A4.h - y1) * PT_MM)} m ${num(x2 * PT_MM)} ${num((A4.h - y2) * PT_MM)} l S Q`);
+  }
+  texto(t, x, y, tam, negrita = false) {
+    this.ops.push(`BT /${negrita ? "F2" : "F1"} ${num(tam)} Tf ${num(x * PT_MM)} ${num((A4.h - y) * PT_MM)} Td (${escapar(aWinAnsi(t))}) Tj ET`);
+  }
+  generar(titulo) {
+    const obj = [];
+    obj[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    obj[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+    obj[4] = `<< /Title (${escapar(aWinAnsi(titulo))}) /Producer (Etiquetas Farmacia) >>`;
+    obj[5] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+    let n = 6;
+    const hijos = [];
+    for (const ops of this.paginas) {
+      const contenido = ops.join("\n");
+      const idPag = n++, idCont = n++;
+      hijos.push(`${idPag} 0 R`);
+      obj[idPag] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 5 0 R >> >> /Contents ${idCont} 0 R >>`;
+      obj[idCont] = `<< /Length ${contenido.length} >>\nstream\n${contenido}\nendstream`;
+    }
+    obj[2] = `<< /Type /Pages /Kids [${hijos.join(" ")}] /Count ${this.paginas.length} >>`;
+    let out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+    const offsets = [];
+    for (let i = 1; i < n; i++) { offsets[i] = out.length; out += `${i} 0 obj\n${obj[i]}\nendobj\n`; }
+    const inicioXref = out.length;
+    out += `xref\n0 ${n}\n0000000000 65535 f \n`;
+    for (let i = 1; i < n; i++) out += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+    out += `trailer\n<< /Size ${n} /Root 1 0 R /Info 4 0 R >>\nstartxref\n${inicioXref}\n%%EOF\n`;
+    const bytes = new Uint8Array(out.length);
+    for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 0xFF;
+    return new Blob([bytes], { type: "application/pdf" });
+  }
+}
+function partirLineas(texto, tam, anchoMax, negrita = false) {
+  const lineas = [];
+  for (const parrafo of texto.split("\n")) {
+    let linea = "";
+    for (const palabra of parrafo.split(" ")) {
+      const prueba = linea ? linea + " " + palabra : palabra;
+      if (!linea || anchoTexto(prueba, tam, negrita) <= anchoMax) linea = prueba;
+      else { lineas.push(linea); linea = palabra; }
+    }
+    lineas.push(linea);
+  }
+  return lineas;
+}
+function textoEnCaja(doc, texto, x, y, w, h, { max = 10, min = 6, margen = 1.23, alinear = "izq", interlineado = 1.15, negrita = false, arriba = false } = {}) {
+  const anchoDisp = (w - 2 * margen) * PT_MM;
+  const altoDisp = (h - 0.6) * PT_MM;
+  let tam = max, lineas;
+  for (; tam >= min; tam -= 0.25) {
+    lineas = partirLineas(texto, tam, anchoDisp, negrita);
+    if (lineas.every(l => anchoTexto(l, tam, negrita) <= anchoDisp) && lineas.length * tam * interlineado <= altoDisp) break;
+  }
+  if (tam < min) { tam = min; lineas = partirLineas(texto, tam, anchoDisp, negrita); }
+  const altoLinea = tam * interlineado / PT_MM;
+  let base = arriba
+    ? y + 0.8 + tam * 0.85 / PT_MM
+    : y + (h - lineas.length * altoLinea) / 2 + altoLinea / 2 + tam * 0.35 / PT_MM;
+  for (const l of lineas) {
+    const tx = alinear === "centro" ? x + (w - anchoTexto(l, tam, negrita) / PT_MM) / 2 : x + margen;
+    doc.texto(l, tx, base, tam, negrita);
+    base += altoLinea;
+  }
+}
+
+const PEG = { colEtiqueta: 21.24, colValor: 51.81, filas: [7.41, 6.62, 10.58, 7.41], separacionX: 10, pasoY: 39, margenSup: 10, porColumna: 7 };
+PEG.ancho = PEG.colEtiqueta + PEG.colValor;
+PEG.alto = PEG.filas.reduce((a, b) => a + b, 0);
+PEG.xIni = (A4.w - 2 * PEG.ancho - PEG.separacionX) / 2;
+const POR_PAGINA = PEG.porColumna * 2;
+
+function dibujarPegatina(doc, x, y, paciente, semana) {
+  doc.rect(x, y, PEG.ancho, PEG.alto);
+  const tel = TELEFONO.replace(/(\d) (?=\d)/g, "$1\u00A0");
+  const filas = [["PACIENTE:", paciente], ["FARMACIA:", FARMACIA], ["Nº TEL FARMACIA:", tel], ["SEMANA:", semana]];
+  let yy = y;
+  filas.forEach(([etq, valor], i) => {
+    textoEnCaja(doc, etq, x, yy, PEG.colEtiqueta, PEG.filas[i], { max: 9, min: 6 });
+    textoEnCaja(doc, valor, x + PEG.colEtiqueta, yy, PEG.colValor, PEG.filas[i], { max: 10, min: 6 });
+    yy += PEG.filas[i];
+  });
+}
+function pdfPegatinas(pegatinas) {
+  const doc = new DocumentoPdf();
+  pegatinas.forEach((p, i) => {
+    if (i % POR_PAGINA === 0) doc.nuevaPagina();
+    const pos = i % POR_PAGINA;
+    const col = pos % 2, fila = Math.floor(pos / 2);
+    dibujarPegatina(doc, PEG.xIni + col * (PEG.ancho + PEG.separacionX), PEG.margenSup + fila * PEG.pasoY, p.paciente, p.semana);
+  });
+  return doc.generar("Pegatinas info paciente");
+}
+
+const ELAB = { margenIzq: 10, margenSup: 10, anchoTotal: 190.25, altoFila: 21.2 };
+ELAB.filasPorPagina = Math.floor((A4.h - 2 * ELAB.margenSup) / ELAB.altoFila);
+
+function pdfEtiquetas(numInicial, fechaInicial, filas, columnas, lineasCorte) {
+  const doc = new DocumentoPdf();
+  const anchoCol = ELAB.anchoTotal / columnas;
+  const titulo = "FECHA\u00A0DE\u00A0ELABORACIÓN";
+  for (let f = 0; f < filas; f++) {
+    if (f % ELAB.filasPorPagina === 0) doc.nuevaPagina();
+    const y = ELAB.margenSup + (f % ELAB.filasPorPagina) * ELAB.altoFila;
+    const fecha = ddmmaa(sumarDias(fechaInicial, 7 * f));
+    const paso = ELAB.altoFila / 4.4;
+    for (let c = 0; c < columnas; c++) {
+      const x = ELAB.margenIzq + c * anchoCol;
+      if (lineasCorte) doc.rectDiscontinuo(x, y, anchoCol, ELAB.altoFila);
+      const opc = { max: 10, min: 5, margen: 1, alinear: "centro" };
+      textoEnCaja(doc, titulo, x, y + ELAB.altoFila / 2 - paso * 1.5, anchoCol, paso, opc);
+      textoEnCaja(doc, fecha, x, y + ELAB.altoFila / 2 - paso * 0.5, anchoCol, paso, opc);
+      textoEnCaja(doc, `Nº ${numInicial + f}`, x, y + ELAB.altoFila / 2 + paso * 0.5, anchoCol, paso, opc);
+    }
+  }
+  return doc.generar("Etiquetas fechas de elaboración");
+}
+
+/* ---------- Registro SPD (Anexo G): mismo dibujo para el PDF y para la vista previa ---------- */
+class DocumentoSvg {
+  constructor() { this.paginas = []; }
+  nuevaPagina() { this.el = []; this.paginas.push(this.el); }
+  irA(i) { this.el = this.paginas[i]; }
+  rect(x, y, w, h) { this.el.push(`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="none" stroke="#111" stroke-width="0.18"/>`); }
+  rectRelleno(x, y, w, h) { this.el.push(`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="#ebebeb"/>`); }
+  rectDiscontinuo(x, y, w, h) { this.el.push(`<rect x="${num(x)}" y="${num(y)}" width="${num(w)}" height="${num(h)}" fill="none" stroke="#aaa" stroke-width="0.1" stroke-dasharray="0.7"/>`); }
+  linea(x1, y1, x2, y2) { this.el.push(`<line x1="${num(x1)}" y1="${num(y1)}" x2="${num(x2)}" y2="${num(y2)}" stroke="#111" stroke-width="0.1"/>`); }
+  texto(t, x, y, tam, negrita = false) {
+    this.el.push(`<text x="${num(x)}" y="${num(y)}" font-size="${num(tam / PT_MM)}"${negrita ? ' font-weight="700"' : ""}>${escHtml(t)}</text>`);
+  }
+  svg(i) {
+    return `<svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" fill="#111" xml:space="preserve">${(this.paginas[i] || []).join("")}</svg>`;
+  }
+}
+DocumentoPdf.prototype.irA = function (i) { this.ops = this.paginas[i]; };
+
+const fmtFecha = iso => { if (!iso) return ""; const d = deIso(iso); return `${ddmm(d)}/${d.getFullYear()}`; };
+const SPD = { x: 10, w: 190, cols: [56, 24, 20, 20, 18, 13, 13, 13, 13], altoFila: 11, filasMin: 11, abajo: 287 };
+
+function dibujarRegistro(doc, r) {
+  const X = SPD.x, W = SPD.w, C = SPD.cols;
+  const xs = [X]; C.forEach((w, i) => xs.push(xs[i] + w));
+  let y = 10;
+  const campo = (etq, valor, x, yy, w, h = 6) => {
+    const we = anchoTexto(etq, 8.5, true) / PT_MM + 2.5;
+    textoEnCaja(doc, etq, x, yy, we, h, { max: 8.5, min: 8.5, negrita: true, margen: 0 });
+    if (valor) textoEnCaja(doc, String(valor), x + we, yy, w - we, h, { max: 9.5, min: 6, margen: 0.5 });
+    return we;
+  };
+  const titulo = cont => {
+    textoEnCaja(doc, "ANEXO G. REGISTRO DE CONTROL DEL PROCESO DE PREPARACIÓN DEL SPD" + (cont ? " (continuación)" : ""),
+      X, y, W, 7, { max: 11, min: 8, negrita: true, margen: 0 });
+    y += 8;
+  };
+  const cabecera = cont => {
+    titulo(cont);
+    y += 1;
+    const anchos = [22, 134, 17, 17];
+    const celdas = [["PACIENTE", true], [r.paciente], ["Nº SPD", true], [String(r.nSpd || "")]];
+    let x = X;
+    anchos.forEach((w, i) => {
+      const [t, neg] = celdas[i];
+      if (neg) doc.rectRelleno(x, y, w, 9);
+      doc.rect(x, y, w, 9);
+      if (t) textoEnCaja(doc, t, x, y, w, 9, { max: neg ? 8 : 9.5, min: 5.5, negrita: !!neg, alinear: neg ? "centro" : "izq" });
+      x += w;
+    });
+    y += 11;
+    const h1 = 6, h2 = 6;
+    const P = 5, anchoPos = C.slice(P).reduce((a, b) => a + b, 0);
+    for (let i = 0; i < C.length; i++) doc.rectRelleno(xs[i], y, C[i], h1 + h2);
+    for (let i = 0; i < P; i++) doc.rect(xs[i], y, C[i], h1 + h2);
+    doc.rect(xs[P], y, anchoPos, h1);
+    ["CN / Medicamento", "Lote", "Caducidad", "Fecha", "Unidades semanales"].forEach((t, i) =>
+      textoEnCaja(doc, t, xs[i], y, C[i], h1 + h2, { max: 8.5, min: 6, negrita: true, alinear: "centro" }));
+    textoEnCaja(doc, "Posología", xs[P], y, anchoPos, h1, { max: 8.5, min: 6, negrita: true, alinear: "centro" });
+    ["Desayuno", "Comida", "Cena", "Noche"].forEach((t, i) => {
+      doc.rect(xs[P + i], y + h1, C[P + i], h2);
+      textoEnCaja(doc, t, xs[P + i], y + h1, C[P + i], h2, { max: 8, min: 5.5, negrita: true, alinear: "centro" });
+    });
+    y += h1 + h2;
+  };
+
+  doc.nuevaPagina();
+  cabecera(false);
+  const filas = r.meds.filter(m => m.cn || m.nombre || m.lote);
+  while (filas.length < SPD.filasMin) filas.push(null);
+  for (const m of filas) {
+    const h = SPD.altoFila;
+    if (y + h > SPD.abajo) { doc.nuevaPagina(); y = 10; cabecera(true); }
+    for (let i = 0; i < C.length; i++) doc.rect(xs[i], y, C[i], h);
+    if (m) {
+      if (m.cn) textoEnCaja(doc, "CN " + m.cn, xs[0], y, C[0], 4.4, { max: 7.5, min: 6, negrita: true, arriba: true });
+      if (m.nombre) textoEnCaja(doc, m.nombre, xs[0], y + 3.6, C[0], h - 3.8, { max: 8.5, min: 5.5 });
+      [m.lote, m.cad, m.fecha, m.unidades, m.des, m.com, m.cen, m.noc].forEach((t, i) => {
+        if (t) textoEnCaja(doc, String(t), xs[i + 1], y, C[i + 1], h, { max: 9, min: 5.5, alinear: "centro" });
+      });
+    }
+    y += h;
+  }
+
+  const total = doc.paginas.length;
+  if (total > 1) for (let i = 0; i < total; i++) {
+    doc.irA(i);
+    textoEnCaja(doc, `Hoja ${i + 1} de ${total}`, X, 289, W, 5, { max: 8, min: 8, alinear: "centro" });
+  }
+}
+function pdfRegistro(r) {
+  const doc = new DocumentoPdf();
+  dibujarRegistro(doc, r);
+  return doc.generar(`Registro SPD ${r.paciente} ${fmtFecha(r.fecha)}`);
+}
+
+/* ---------- Lectura del DataMatrix (GS1) ---------- */
+// Longitud fija (>0) o máxima de los campos variables (<0)
+const AI_GS1 = { "00": 18, "01": 14, "02": 14, "11": 6, "12": 6, "13": 6, "15": 6, "16": 6, "17": 6,
+  "10": -20, "21": -20, "22": -20, "240": -30, "30": -8, "710": -20, "711": -20, "712": -20, "713": -20, "714": -20 };
+const GS = "\x1d";
+function gtinValido(g) {
+  if (!/^\d{14}$/.test(g)) return false;
+  let s = 0;
+  for (let i = 0; i < 13; i++) s += +g[i] * (i % 2 ? 1 : 3);
+  return (10 - s % 10) % 10 === +g[13];
+}
+const fechaGS1Valida = v => { const m = +v.slice(2, 4), d = +v.slice(4, 6); return m >= 1 && m <= 12 && d <= 31; };
+// Divide el texto en campos. Si el lector no manda el separador GS, prueba los cortes posibles y se queda con el que reconoce más campos.
+function partirGS1(s) {
+  const memo = new Map();
+  function desde(i) {
+    while (s[i] === GS) i++;
+    if (i >= s.length) return [[]];
+    if (memo.has(i)) return memo.get(i);
+    const res = [];
+    for (const n of [2, 3]) {
+      const ai = s.substr(i, n), def = AI_GS1[ai];
+      if (def === undefined) continue;
+      const ini = i + n;
+      if (def > 0) {
+        const v = s.substr(ini, def);
+        if (v.length !== def || !/^\d+$/.test(v)) continue;
+        if (ai === "01" && !gtinValido(v)) continue;
+        if (/^1[1-7]$/.test(ai) && !fechaGS1Valida(v)) continue;
+        for (const resto of desde(ini + def)) res.push([[ai, v], ...resto]);
+      } else {
+        const g = s.indexOf(GS, ini);
+        const lim = Math.min(g < 0 ? s.length : g, ini - def);
+        const fines = g >= 0 && g <= ini - def ? [g] : Array.from({ length: lim - ini }, (_, k) => ini + 1 + k);
+        for (const fin of fines) {
+          const v = s.slice(ini, fin);
+          if (!v) continue;
+          for (const resto of desde(fin)) res.push([[ai, v], ...resto]);
+          if (res.length > 80) break;
+        }
+      }
+    }
+    memo.set(i, res);
+    return res;
+  }
+  const nota = p => { const a = p.map(x => x[0]); return a.length * 10 + ["01", "17", "10"].filter(k => a.includes(k)).length * 3; };
+  const opciones = desde(0).filter(p => new Set(p.map(x => x[0])).size === p.length);
+  if (!opciones.length) return null;
+  let mejor = opciones[0];
+  for (const p of opciones) if (nota(p) > nota(mejor)) mejor = p;
+  return Object.fromEntries(mejor);
+}
+function cadGS1(v) {
+  const y = 2000 + +v.slice(0, 2), m = +v.slice(2, 4), d = +v.slice(4, 6);
+  const dia = d || new Date(y, m, 0).getDate();   // día 00 = último día del mes
+  return { iso: aIso(new Date(y, m - 1, dia)), texto: d ? `${pad(d)}/${pad(m)}/${y}` : `${pad(m)}/${y}` };
+}
+function cadManual(t) {
+  let m = String(t).trim().match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/);
+  if (m) { const y = m[3].length === 2 ? 2000 + +m[3] : +m[3]; return +m[2] >= 1 && +m[2] <= 12 ? aIso(new Date(y, m[2] - 1, +m[1])) : ""; }
+  m = String(t).trim().match(/^(\d{1,2})[\/\-.](\d{2}|\d{4})$/);
+  if (m) { const y = m[2].length === 2 ? 2000 + +m[2] : +m[2]; return +m[1] >= 1 && +m[1] <= 12 ? aIso(new Date(y, +m[1], 0)) : ""; }
+  return "";
+}
+// Devuelve { cn, gtin, lote, cad: {iso, texto}, serie } o null
+function analizarCodigo(raw) {
+  let s = String(raw || "").replace(/[\r\n\t]+/g, "").trim();
+  s = s.replace(/^\][A-Za-z]\d/, "");                       // prefijo AIM del lector (]d2, ]C1...)
+  s = s.replace(/<GS>|\{GS\}|\[GS\]|\u241D/g, GS);
+  if (!s) return null;
+  if (/^\d{6,7}$/.test(s)) return { cn: s.slice(0, 6), gtin: "", lote: "" };              // CN escrito
+  if (/^\d{13}$/.test(s)) return { cn: s.startsWith("847000") ? s.slice(6, 12) : "", gtin: "0" + s, lote: "" }; // código de barras normal
+  let campos;
+  if (/^\(\d{2,3}\)/.test(s)) {                              // formato legible: (01)...(17)...(10)...
+    campos = {};
+    for (const m of s.matchAll(/\((\d{2,3})\)([^(]*)/g)) campos[m[1]] = m[2].replace(/\x1d/g, "").trim();
+  } else campos = partirGS1(s);
+  if (!campos) return null;
+  const r = { gtin: campos["01"] || "", lote: campos["10"] || "", serie: campos["21"] || "", cn: "" };
+  if (r.gtin.startsWith("0847000")) r.cn = r.gtin.slice(7, 13);
+  else if (campos["712"]) r.cn = campos["712"].replace(/\D/g, "").slice(0, 6);
+  if (campos["17"] && /^\d{6}$/.test(campos["17"])) r.cad = cadGS1(campos["17"]);
+  return r;
+}
+
+/* ============================================================
+   CALENDARIO
+   ============================================================ */
+class Calendario {
+  constructor(el, { semana = false, alCambiar = null } = {}) {
+    this.el = el; this.semana = semana; this.alCambiar = alCambiar;
+    this.sel = null; this.hover = null;
+    const t = hoy(); this.vista = new Date(t.getFullYear(), t.getMonth(), 1);
+    el.addEventListener("click", e => this.click(e));
+    el.addEventListener("mouseover", e => {
+      const b = e.target.closest(".cal-dia");
+      this.hover = b ? deIso(b.dataset.f) : null;
+      this.marcar();
+    });
+    el.addEventListener("mouseleave", () => { this.hover = null; this.marcar(); });
+    this.pintar();
+  }
+  fijar(fecha, avisar = true) {
+    this.sel = fecha;
+    if (fecha) this.vista = new Date(fecha.getFullYear(), fecha.getMonth(), 1);
+    this.pintar();
+    if (avisar && this.alCambiar) this.alCambiar(fecha);
+  }
+  click(e) {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.f) return this.fijar(deIso(b.dataset.f));
+    if (b.dataset.accion === "ant") this.vista = new Date(this.vista.getFullYear(), this.vista.getMonth() - 1, 1);
+    if (b.dataset.accion === "sig") this.vista = new Date(this.vista.getFullYear(), this.vista.getMonth() + 1, 1);
+    if (b.dataset.accion === "hoy") { const t = hoy(); this.vista = new Date(t.getFullYear(), t.getMonth(), 1); }
+    this.pintar();
+  }
+  dentro(d, inicio) {
+    if (!inicio) return false;
+    const dif = Math.round((d - inicio) / 864e5);
+    return dif >= 0 && dif < (this.semana ? 7 : 1);
+  }
+  pintar() {
+    const v = this.vista;
+    const inicio = sumarDias(v, -((v.getDay() + 6) % 7));
+    let h = `<div class="cal-cab"><button type="button" data-accion="ant" title="Mes anterior">&#8249;</button>
+      <span class="mes">${MESES[v.getMonth()]} ${v.getFullYear()}</span>
+      <span><button type="button" data-accion="hoy">Hoy</button> <button type="button" data-accion="sig" title="Mes siguiente">&#8250;</button></span>
+      </div><div class="cal-grid">`;
+    for (const d of ["L", "M", "X", "J", "V", "S", "D"]) h += `<div class="cal-dsem">${d}</div>`;
+    const t = hoy();
+    for (let i = 0; i < 42; i++) {
+      const d = sumarDias(inicio, i);
+      const cls = ["cal-dia"];
+      if (d.getMonth() !== v.getMonth()) cls.push("otro");
+      if (mismoDia(d, t)) cls.push("hoy");
+      h += `<button type="button" class="${cls.join(" ")}" data-f="${aIso(d)}">${d.getDate()}</button>`;
+    }
+    this.el.innerHTML = h + "</div>";
+    this.marcar();
+  }
+  marcar() {
+    const fin = this.sel ? sumarDias(this.sel, this.semana ? 6 : 0) : null;
+    for (const b of this.el.querySelectorAll(".cal-dia")) {
+      const d = deIso(b.dataset.f);
+      const enSel = this.dentro(d, this.sel);
+      b.classList.toggle("rango", enSel);
+      b.classList.toggle("ini", mismoDia(d, this.sel));
+      b.classList.toggle("fin", mismoDia(d, fin));
+      b.classList.toggle("hover", !enSel && this.dentro(d, this.hover));
+    }
+  }
+}
+
+/* ============================================================
+   ESTADO Y PANTALLAS
+   ============================================================ */
+let modo = null;
+let pacientesSel = new Set();
+let hoja = [];
+let paginaVista = 0;
+
+function ordenarPacientes() { datos.pacientes.sort((a, b) => a.localeCompare(b, "es")); }
+
+function abrir(nuevoModo) {
+  modo = nuevoModo;
+  paginaVista = 0;
+  $("inicio").classList.add("oculto");
+  $("copia").classList.add("oculto");
+  $("trabajo").classList.add("activo");
+  $("barra").classList.add("activa");
+  $("panel-peg").classList.toggle("oculto", modo !== "peg");
+  $("panel-elab").classList.toggle("oculto", modo !== "elab");
+  $("panel-spd").classList.toggle("oculto", modo !== "spd");
+  $("btn-anadir").classList.toggle("oculto", modo !== "peg");
+  if (modo === "spd") { pintarSpd(); }
+  actualizar();
+  if (modo === "peg") $("buscar").focus();
+  if (modo === "spd") (reg ? $("escaneo") : $("buscar-spd")).focus();
+}
+function volverInicio() {
+  modo = null;
+  $("inicio").classList.remove("oculto");
+  $("copia").classList.remove("oculto");
+  $("trabajo").classList.remove("activo");
+  $("barra").classList.remove("activa");
+}
+document.querySelectorAll(".tarjeta").forEach(b => b.addEventListener("click", () => abrir(b.dataset.modo)));
+$("btn-volver").addEventListener("click", volverInicio);
+
+/* ---------- Pacientes ---------- */
+function guardarPaciente(nombre) {
+  nombre = normalizarNombre(nombre);
+  if (!nombre) return null;
+  if (!datos.pacientes.includes(nombre)) {
+    datos.pacientes.push(nombre);
+    marcarPaciente(nombre, "alta");
+    ordenarPacientes(); guardarDatos();
+    aviso("Guardado. La próxima vez solo hay que pulsarlo.");
+  }
+  return nombre;
+}
+function pacientesMarcados() {
+  return datos.pacientes.filter(p => pacientesSel.has(p));
+}
+function pintarPacientes() {
+  const q = normalizarNombre($("buscar").value);
+  const visibles = datos.pacientes.filter(p => !q || p.includes(q));
+  let html = visibles.map(p => `<button type="button" class="pac${pacientesSel.has(p) ? " sel" : ""}" data-nombre="${escHtml(p)}">
+      <span class="punto"></span><span class="nombre">${escHtml(p)}</span>
+      <span class="borrar" data-borrar="${escHtml(p)}" title="Quitar de la lista">quitar</span></button>`).join("");
+  if (q && !datos.pacientes.includes(q)) {
+    html += `<button type="button" class="pac nuevo" data-crear="${escHtml(q)}">Guardar y marcar «${escHtml(q)}»</button>`;
+  }
+  if (!html) html = `<div class="vacio">Escribe el nombre y aparecerá el botón para guardarlo.</div>`;
+  $("lista-pac").innerHTML = html;
+}
+$("lista-pac").addEventListener("click", e => {
+  const borrar = e.target.closest("[data-borrar]");
+  if (borrar) {
+    e.stopPropagation();
+    const nombre = borrar.dataset.borrar;
+    if (confirm(`¿Quitar a ${nombre} de la lista? Las etiquetas que ya están en la página se quedan.`)) {
+      datos.pacientes = datos.pacientes.filter(p => p !== nombre);
+      marcarPaciente(nombre, "baja");
+      pacientesSel.delete(nombre);
+      guardarDatos(); actualizar();
+    }
+    return;
+  }
+  const crear = e.target.closest("[data-crear]");
+  if (crear) {
+    const nombre = guardarPaciente(crear.dataset.crear);
+    if (nombre) pacientesSel.add(nombre);
+    $("buscar").value = "";
+    actualizar();
+    return;
+  }
+  const pac = e.target.closest("[data-nombre]");
+  if (pac) {
+    const nombre = pac.dataset.nombre;
+    if (pacientesSel.has(nombre)) pacientesSel.delete(nombre);
+    else pacientesSel.add(nombre);
+    actualizar();
+  }
+});
+$("buscar").addEventListener("input", () => { pintarPacientes(); });
+$("buscar").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = normalizarNombre($("buscar").value);
+  if (!q) return;
+  const nombre = guardarPaciente(q);
+  if (nombre) pacientesSel.add(nombre);
+  $("buscar").value = "";
+  actualizar();
+});
+$("btn-todos").addEventListener("click", () => {
+  datos.pacientes.forEach(p => pacientesSel.add(p));
+  actualizar();
+});
+$("btn-ninguno").addEventListener("click", () => {
+  pacientesSel.clear();
+  actualizar();
+});
+
+/* ---------- Semana y cantidades ---------- */
+function fraseSemana() {
+  const ini = calSemana.sel;
+  if (!ini) { $("frase-semana").textContent = "Pulsa el día en el que empieza la semana."; return; }
+  const fin = sumarDias(ini, 6);
+  $("frase-semana").innerHTML = `La pegatina dirá <b>SEMANA: ${textoSemana(ini)}</b>, del ${ini.getDate()} de ${MESES[ini.getMonth()]} al ${fin.getDate()} de ${MESES[fin.getMonth()]}.`;
+  const esta = lunesDe(hoy());
+  $("atajo-esta").classList.toggle("activo", mismoDia(ini, esta));
+  $("atajo-siguiente").classList.toggle("activo", mismoDia(ini, sumarDias(esta, 7)));
+}
+const calSemana = new Calendario($("cal-semana"), { semana: true, alCambiar: () => { fraseSemana(); refrescarVista(); } });
+calSemana.fijar(sumarDias(lunesDe(hoy()), 7));
+$("atajo-esta").addEventListener("click", () => calSemana.fijar(lunesDe(hoy())));
+$("atajo-siguiente").addEventListener("click", () => calSemana.fijar(sumarDias(lunesDe(hoy()), 7)));
+
+function ayudaCantidad() {
+  const s = entero("semanas", 1, 12, 1), c = entero("copias", 1, 30, 1);
+  const n = pacientesMarcados().length;
+  const total = n * s * c;
+  if (!n) { $("ayuda-cantidad").textContent = "Marca al menos un cliente."; return; }
+  const quienes = n === 1 ? "1 cliente" : `${n} clientes`;
+  const sem = s === 1 ? "esta semana" : `${s} semanas distintas`;
+  const cop = c === 1 ? "" : `, ${c} copias de cada una`;
+  $("ayuda-cantidad").textContent = `${quienes} × ${sem}${cop}. Son ${total} etiqueta${total > 1 ? "s" : ""} en la misma página.`;
+}
+
+document.querySelectorAll(".stepper").forEach(st => {
+  const input = st.querySelector("input");
+  st.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const min = +input.min || 1, max = +input.max || 9999;
+    input.value = Math.min(max, Math.max(min, (parseInt(input.value) || min) + (+b.dataset.d)));
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }));
+});
+["semanas", "copias"].forEach(id => $(id).addEventListener("input", () => { ayudaCantidad(); refrescarVista(); }));
+
+function gruposBorrador() {
+  const marcados = pacientesMarcados();
+  if (!marcados.length || !calSemana.sel) return [];
+  const s = entero("semanas", 1, 12, 1), c = entero("copias", 1, 30, 1);
+  const grupos = [];
+  for (const paciente of marcados) {
+    for (let i = 0; i < s; i++) grupos.push({ paciente, inicio: sumarDias(calSemana.sel, 7 * i), copias: c, borrador: true });
+  }
+  return grupos;
+}
+function expandir(grupos) {
+  const lista = [];
+  for (const g of grupos) for (let i = 0; i < g.copias; i++) lista.push({ paciente: g.paciente, semana: textoSemana(g.inicio), borrador: !!g.borrador });
+  return lista;
+}
+function pegatinasVisibles() { return expandir(hoja).concat(expandir(gruposBorrador())); }
+function confirmarBorrador() {
+  const grupos = gruposBorrador();
+  if (!grupos.length) return;
+  hoja.push(...grupos.map(g => ({ paciente: g.paciente, inicio: g.inicio, copias: g.copias })));
+  pacientesSel.clear();
+  $("semanas").value = 1;
+  $("copias").value = 1;
+}
+
+function pintarHoja() {
+  if (!hoja.length) {
+    $("lista-hoja").innerHTML = `<div class="vacio">Todavía no hay ninguna. Marca los clientes, elige la semana y pulsa «Poner en la página». Luego puedes cambiar la semana y poner otra etiqueta distinta de los mismos.</div>`;
+    return;
+  }
+  const grupos = [];
+  hoja.forEach((h, i) => {
+    let g = grupos.find(x => x.paciente === h.paciente);
+    if (!g) { g = { paciente: h.paciente, items: [] }; grupos.push(g); }
+    g.items.push({ ...h, i });
+  });
+  $("lista-hoja").innerHTML = grupos.map(g => `<div class="grupo-pac"><b>${escHtml(g.paciente)}</b>` +
+    g.items.map(it => `<div class="item-hoja"><span>${textoSemana(it.inicio)}${it.copias > 1 ? ` · ${it.copias} copias` : ""}</span><button type="button" data-quitar="${it.i}" title="Quitar">×</button></div>`).join("") +
+    `</div>`).join("") + `<button type="button" class="link" id="btn-vaciar">Quitar todas</button>`;
+}
+$("lista-hoja").addEventListener("click", e => {
+  const q = e.target.closest("[data-quitar]");
+  if (q) { hoja.splice(+q.dataset.quitar, 1); actualizar(); }
+  if (e.target.id === "btn-vaciar" && confirm("¿Quitar todas las pegatinas de la hoja?")) { hoja = []; actualizar(); }
+});
+
+function anadirAHoja() {
+  const grupos = gruposBorrador();
+  if (!grupos.length) { aviso("Marca al menos un cliente."); $("buscar").focus(); return false; }
+  const salto = entero("semanas", 1, 12, 1) * 7;
+  hoja.push(...grupos.map(g => ({ paciente: g.paciente, inicio: g.inicio, copias: g.copias })));
+  $("semanas").value = 1;
+  $("copias").value = 1;
+  calSemana.fijar(sumarDias(calSemana.sel, salto), false);
+  aviso("Ya están en la página. La semana ha pasado a la siguiente: ponlas otra vez si quieres esa etiqueta también.");
+  actualizar();
+  return true;
+}
+$("btn-anadir").addEventListener("click", anadirAHoja);
+$("btn-poner").addEventListener("click", anadirAHoja);
+
+/* ---------- Elaboración ---------- */
+const calElab = new Calendario($("cal-elab"), { alCambiar: () => refrescarVista() });
+function prepararElaboracion() {
+  $("num-inicial").value = (datos.ultimaElaboracion || 0) + 1;
+  const ultimo = datos.ultimaElaboracion
+    ? `La última que hiciste fue la <b>Nº ${datos.ultimaElaboracion}</b>` +
+      (datos.ultimaFechaElaboracion ? ` del ${ddmmaa(deIso(datos.ultimaFechaElaboracion))}` : "") +
+      ". Si no cambias nada, seguimos por la siguiente."
+    : "Escribe el número por el que quieres empezar.";
+  $("info-ultimo").innerHTML = ultimo;
+  calElab.fijar(datos.ultimaFechaElaboracion ? sumarDias(deIso(datos.ultimaFechaElaboracion), 7) : hoy(), false);
+}
+function valoresElab() {
+  return {
+    numInicial: entero("num-inicial", 1, 9999, 1),
+    fecha: calElab.sel,
+    filas: entero("filas", 1, 60, 13),
+    columnas: entero("columnas", 1, 8, 5),
+    corte: $("lineas-corte").checked
+  };
+}
+["num-inicial", "filas", "columnas"].forEach(id => $(id).addEventListener("input", () => { paginaVista = 0; refrescarVista(); }));
+$("lineas-corte").addEventListener("change", refrescarVista);
+
+/* ---------- Registro SPD ---------- */
+const CIMA = "https://cima.aemps.es/cima/rest/medicamento?cn=";
+const POSOLOGIA = [["des", "Desayuno"], ["com", "Comida"], ["cen", "Cena"], ["noc", "Noche"]];
+let reg = null;
+let contadorId = 0;
+const nuevoId = () => "m" + (++contadorId) + Date.now().toString(36);
+const hoyTexto = () => fmtFecha(aIso(hoy()));
+const medVacio = extra => ({ id: nuevoId(), cn: "", nombre: "", lote: "", cad: "", cadIso: "", fecha: "", unidades: "7",
+  des: "", com: "", cen: "", noc: "", estado: "mano", ...extra });
+
+function numSpdPara(iso) {
+  if (!datos.ultimaElaboracion || !datos.ultimaFechaElaboracion || !iso) return "";
+  const dias = Math.round((deIso(iso) - deIso(datos.ultimaFechaElaboracion)) / 864e5);
+  const n = datos.ultimaElaboracion + Math.floor(dias / 7);
+  return n > 0 ? n : "";
+}
+function estadoMed(m) {
+  const fecha = reg ? reg.fecha : "";
+  if (!m.cn && !m.nombre) return ["pend", "Escribe el CN o escanea la caja"];
+  if (m.cadIso && fecha && m.cadIso < fecha) return ["mal", "Caducado"];
+  if (m.estado === "pendiente") return ["pend", "Falta escanear esta semana (son el lote y la caducidad de la vez anterior)"];
+  if (m.buscando) return ["ok", "Buscando el nombre en el CIMA…"];
+  if (!m.nombre) return ["pend", "Falta el nombre: escríbelo una vez y se recordará"];
+  if (m.cadIso && fecha && m.cadIso < aIso(sumarDias(deIso(fecha), 7))) return ["pend", "Caduca antes de una semana"];
+  if (m.estado === "mismo") return ["ok", "Misma caja que la vez anterior"];
+  return ["ok", m.estado === "escaneado" ? "Escaneado ✓" : "Escrito a mano"];
+}
+
+function nuevoRegistro(paciente) {
+  const f = aIso(hoy());
+  const plan = (datos.planes || {})[paciente] || [];
+  reg = {
+    id: "r" + Date.now().toString(36), paciente, fecha: f, nSpd: numSpdPara(f), nAuto: true,
+    meds: plan.map(m => medVacio({ ...m, fecha: "", series: [], estado: "pendiente" })),
+    // Material, firmas y verificación final se rellenan a mano en el papel
+    material: "", elaborador: "", verif1: "", apto: {}, incidencias: "", verificador: "", fechaVerif: "", guardado: false
+  };
+}
+function hayCambiosSinGuardar() { return reg && !reg.guardado && reg.meds.length > 0; }
+
+function guardarRegistro(silencioso) {
+  if (!reg) return;
+  const copia = JSON.parse(JSON.stringify({ ...reg, meds: reg.meds.map(({ buscando, ...m }) => m), guardado: true, actualizado: Date.now() }));
+  const i = datos.registrosSPD.findIndex(r => r.id === reg.id);
+  if (i >= 0) datos.registrosSPD[i] = copia; else datos.registrosSPD.push(copia);
+  marcarRegistro(copia.id);
+  const esElUltimo = !datos.registrosSPD.some(r => r.paciente === reg.paciente && r.id !== reg.id && r.fecha > reg.fecha);
+  if (esElUltimo) {
+    datos.planes[reg.paciente] = reg.meds.filter(m => m.cn || m.nombre).map(m => ({
+      cn: m.cn, nombre: m.nombre, lote: m.lote, cad: m.cad, cadIso: m.cadIso,
+      unidades: m.unidades, des: m.des, com: m.com, cen: m.cen, noc: m.noc
+    }));
+    datos.planesTs[reg.paciente] = Date.now();
+  }
+  reg.guardado = true;
+  guardarDatos();
+  if (!silencioso) aviso(esElUltimo ? "Guardado. La próxima vez este paciente empezará con esta medicación." : "Guardado.");
+  pintarRegistros(); pintarPacientesSpd(); pintarBarra();
+}
+
+/* Pintado del panel */
+function pintarSpd() {
+  pintarPacientesSpd(); rellenarCamposSpd(); pintarMeds(); pintarRegistros();
+  refrescarVista();
+}
+function pintarPacientesSpd() {
+  const q = normalizarNombre($("buscar-spd").value);
+  const visibles = datos.pacientes.filter(p => !q || p.includes(q));
+  const cuenta = p => datos.registrosSPD.filter(r => r.paciente === p).length;
+  let html = visibles.map(p => {
+    const n = cuenta(p);
+    return `<button type="button" class="pac${reg && reg.paciente === p ? " sel" : ""}" data-nombre="${escHtml(p)}">
+      <span class="punto"></span><span class="nombre">${escHtml(p)}</span>${n ? `<span class="cuenta">${n} registro${n > 1 ? "s" : ""}</span>` : ""}</button>`;
+  }).join("");
+  if (q && !datos.pacientes.includes(q)) html += `<button type="button" class="pac nuevo" data-crear="${escHtml(q)}">Guardar y elegir «${escHtml(q)}»</button>`;
+  if (!html) html = `<div class="vacio">Escribe el nombre y aparecerá el botón para guardarlo.</div>`;
+  $("lista-pac-spd").innerHTML = html;
+}
+const CAMPOS_SPD = { "spd-num": "nSpd" };
+function rellenarCamposSpd() {
+  for (const [id, k] of Object.entries(CAMPOS_SPD)) { $(id).value = reg ? (reg[k] ?? "") : ""; $(id).disabled = !reg; }
+  $("escaneo").disabled = !reg;
+  $("escaneo").placeholder = reg ? "Haz clic aquí y pasa el lector por la caja" : "Elige primero el paciente";
+  ayudaNspd();
+}
+function ayudaNspd() {
+  const el = $("ayuda-nspd");
+  if (!reg) { el.textContent = "Elige primero el paciente."; return; }
+  const n = numSpdPara(reg.fecha);
+  if (!n) { el.textContent = "Todavía no hay etiquetas de elaboración para esta semana: escribe el Nº SPD a mano."; return; }
+  const fEtq = sumarDias(deIso(datos.ultimaFechaElaboracion), 7 * (n - datos.ultimaElaboracion));
+  el.innerHTML = `Según las etiquetas de elaboración, la <b>Nº ${n}</b> es la del ${ddmmaa(fEtq)}.` +
+    (String(reg.nSpd) !== String(n) ? ` Has puesto otro número a mano.` : " Puedes cambiarlo si no es este.");
+}
+function htmlMed(m) {
+  const [cls, txt] = estadoMed(m);
+  const v = k => escHtml(String(m[k] ?? ""));
+  return `<div class="med ${cls}" data-id="${m.id}">
+    <div class="med-cab"><input type="text" class="cn" data-campo="cn" value="${v("cn")}" placeholder="CN" inputmode="numeric" aria-label="CN">
+      <span class="estado">${escHtml(txt)}</span><button type="button" data-quitar-med title="Quitar de este SPD" aria-label="Quitar">×</button></div>
+    <input type="text" class="nombre-med${m.nombre ? "" : " falta"}" data-campo="nombre" value="${v("nombre")}" aria-label="Medicamento"
+      placeholder="${m.buscando ? "Buscando en el CIMA…" : "Nombre del medicamento"}">
+    <div class="med-fila">
+      <label>Lote<input type="text" data-campo="lote" value="${v("lote")}"></label>
+      <label>Caducidad<input type="text" data-campo="cad" value="${v("cad")}" placeholder="mm/aaaa"></label>
+      <label>Fecha<input type="text" data-campo="fecha" value="${v("fecha")}" placeholder="dd/mm/aaaa"></label>
+      <label title="Unidades semanales">Uds. sem.<input type="text" data-campo="unidades" value="${v("unidades")}" inputmode="decimal"></label>
+    </div>
+    <div class="med-pos">${POSOLOGIA.map(([k, t]) => `<label>${t}<input type="text" data-campo="${k}" value="${v(k)}" inputmode="decimal"></label>`).join("")}</div>
+    ${m.estado === "pendiente" && m.lote ? `<button type="button" class="mantener" data-mantener>Es la misma caja: mantener lote ${v("lote")}</button>` : ""}
+  </div>`;
+}
+function pintarMeds() {
+  const c = $("meds");
+  if (!reg) { c.innerHTML = `<div class="vacio">Elige primero el paciente.</div>`; return; }
+  if (!reg.meds.length) { c.innerHTML = `<div class="vacio">Todavía no hay medicamentos. Escanea la primera caja.</div>`; return; }
+  c.innerHTML = reg.meds.map(htmlMed).join("");
+}
+function tarjetaMed(m) { return $("meds").querySelector(`[data-id="${m.id}"]`); }
+function refrescarMed(m) {
+  const card = tarjetaMed(m);
+  if (!card) return;
+  const [cls, txt] = estadoMed(m);
+  card.className = "med " + cls;
+  card.querySelector(".estado").textContent = txt;
+  const nom = card.querySelector(".nombre-med");
+  nom.classList.toggle("falta", !m.nombre);
+  nom.placeholder = m.buscando ? "Buscando en el CIMA…" : "Nombre del medicamento";
+  if (document.activeElement !== nom) nom.value = m.nombre;
+}
+function pintarRegistros() {
+  const c = $("regs");
+  if (!reg) { $("titulo-regs").textContent = "Registros guardados"; c.innerHTML = `<div class="vacio">Elige un paciente para ver sus registros.</div>`; return; }
+  $("titulo-regs").textContent = `Registros guardados de ${reg.paciente}`;
+  const lista = datos.registrosSPD.filter(r => r.paciente === reg.paciente).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (!lista.length) { c.innerHTML = `<div class="vacio">Todavía ninguno.</div>`; return; }
+  c.innerHTML = lista.map(r => {
+    const abierto = r.id === reg.id;
+    const n = r.meds ? r.meds.length : (r.nMeds || 0);
+    return `<div class="reg-item${abierto ? " actual" : ""}"><span>${fmtFecha(r.fecha)} · Nº SPD ${escHtml(String(r.nSpd || "—"))} · ${n} medicamento${n === 1 ? "" : "s"}${abierto ? (reg.guardado ? " · abierto" : " · abierto, con cambios sin guardar") : ""}</span>
+      ${abierto ? "" : `<button type="button" data-abrir="${r.id}">Abrir</button>`}<button type="button" class="x" data-borrar-reg="${r.id}" title="Borrar registro" aria-label="Borrar registro">×</button></div>`;
+  }).join("");
+}
+function mostrarLeido(texto, error = false) {
+  const el = $("leido");
+  el.textContent = texto;
+  el.classList.toggle("error", error);
+}
+
+/* Nombre del medicamento: lo recordado o el CIMA */
+async function completarNombre(m) {
+  const cn = m.cn;
+  if (!/^\d{6}$/.test(cn) || m.nombre) return;
+  if (datos.catalogo[cn]) { m.nombre = datos.catalogo[cn]; refrescarMed(m); refrescarVista(); return; }
+  m.buscando = true; refrescarMed(m);
+  let nombre = "";
+  try {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 7000);
+    const res = await fetch(CIMA + cn, { signal: ctl.signal });
+    clearTimeout(t);
+    if (res.ok) {
+      const j = await res.json();
+      const pres = (j.presentaciones || []).find(p => String(p.cn) === cn);
+      nombre = String((pres && pres.nombre) || j.nombre || "").trim();
+    }
+  } catch (e) { /* sin internet o el navegador no deja consultar el CIMA */ }
+  m.buscando = false;
+  if (nombre) {
+    datos.catalogo[cn] = nombre; guardarDatos();
+    if (!m.nombre) m.nombre = nombre;
+  } else if (!m.nombre) {
+    mostrarLeido(`No se ha podido sacar el nombre del CN ${cn}. Escríbelo una vez y se recordará.`, true);
+  }
+  refrescarMed(m); refrescarVista(); pintarBarra();
+}
+
+/* Escaneo */
+function procesarEscaneo(raw) {
+  if (!reg) { mostrarLeido("Elige primero el paciente (paso 1).", true); return; }
+  const r = analizarCodigo(raw);
+  if (!r || (!r.cn && !r.gtin)) { mostrarLeido("No se ha entendido el código. Prueba otra vez o añádelo a mano.", true); return; }
+  if (!r.cn) { mostrarLeido(`Este código (${r.gtin}) no lleva un CN español. Añádelo a mano.`, true); return; }
+  const resumen = [`CN ${r.cn}`, r.lote && `lote ${r.lote}`, r.cad && `cad. ${r.cad.texto}`].filter(Boolean).join(" · ");
+  const mismos = reg.meds.filter(m => m.cn === r.cn);
+  // Cada caja lleva su número de serie en el DataMatrix: así se distinguen dos cajas del mismo medicamento, aunque tengan el mismo lote
+  const repetida = r.serie ? mismos.find(x => (x.series || []).includes(r.serie)) : null;
+  const pendientes = mismos.filter(x => x.estado === "pendiente");
+  let m = repetida ? null : (pendientes.find(x => r.lote && x.lote === r.lote) || pendientes[0]);
+  let msg;
+  if (repetida) {
+    m = repetida;
+    msg = "esta caja ya estaba escaneada";
+  } else if (m) {
+    const igual = r.lote && r.lote === m.lote;
+    if (r.lote) m.lote = r.lote;
+    if (r.cad) { m.cad = r.cad.texto; m.cadIso = r.cad.iso; }
+    m.series = r.serie ? [r.serie] : [];
+    m.estado = "escaneado";
+    m.fecha = hoyTexto();
+    msg = igual ? "mismo lote que la vez anterior" : "lote y caducidad actualizados";
+  } else {
+    m = medVacio({ cn: r.cn, nombre: datos.catalogo[r.cn] || (mismos[0] && mismos[0].nombre) || "", lote: r.lote,
+      cad: r.cad ? r.cad.texto : "", cadIso: r.cad ? r.cad.iso : "", fecha: hoyTexto(), estado: "escaneado",
+      series: r.serie ? [r.serie] : [] });
+    if (mismos.length) {
+      // va justo debajo de la otra caja del mismo medicamento
+      reg.meds.splice(reg.meds.indexOf(mismos[mismos.length - 1]) + 1, 0, m);
+      msg = `caja nº ${mismos.length + 1} de este medicamento: añadida en otra línea` +
+        (r.serie ? "" : " (si la has pasado dos veces por error, quítala con la ×)");
+    } else {
+      reg.meds.push(m);
+      msg = "añadido";
+    }
+  }
+  reg.guardado = false;
+  pintarMeds();
+  const card = tarjetaMed(m);
+  if (card) { card.classList.add("destello"); card.scrollIntoView({ block: "nearest" }); }
+  mostrarLeido(`${resumen} — ${msg}.`);
+  if (!m.nombre) completarNombre(m);
+  refrescarVista(); pintarRegistros();
+}
+$("escaneo").addEventListener("keydown", e => {
+  const inp = e.target;
+  if (e.ctrlKey && (e.code === "BracketRight" || e.key === "]")) {   // el lector manda el separador GS como Ctrl+]
+    e.preventDefault();
+    inp.setRangeText(GS, inp.selectionStart, inp.selectionEnd, "end");
+    return;
+  }
+  if (e.key === "Enter" || (e.key === "Tab" && inp.value)) {
+    e.preventDefault();
+    const v = inp.value;
+    inp.value = "";
+    if (v.trim()) procesarEscaneo(v);
+  }
+});
+
+/* Eventos del panel */
+$("buscar-spd").addEventListener("input", pintarPacientesSpd);
+function elegirPacienteSpd(p) {
+  if (reg && reg.paciente === p) return;
+  if (hayCambiosSinGuardar() && !confirm(`El registro de ${reg.paciente} no está guardado. ¿Dejarlo y pasar a ${p}?`)) return;
+  nuevoRegistro(p);
+  $("buscar-spd").value = "";
+  mostrarLeido(reg.meds.length ? `Cargados ${reg.meds.length} medicamentos de su último SPD. Escanea las cajas.` : "Primer SPD de este paciente. Escanea las cajas.");
+  paginaVista = 0;
+  pintarSpd();
+  $("escaneo").focus();
+}
+$("lista-pac-spd").addEventListener("click", e => {
+  const crear = e.target.closest("[data-crear]");
+  if (crear) { const n = guardarPaciente(crear.dataset.crear); if (n) elegirPacienteSpd(n); return; }
+  const pac = e.target.closest("[data-nombre]");
+  if (pac) elegirPacienteSpd(pac.dataset.nombre);
+});
+$("buscar-spd").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const q = normalizarNombre($("buscar-spd").value);
+  if (!q) return;
+  const n = datos.pacientes.includes(q) ? q : guardarPaciente(q);
+  if (n) elegirPacienteSpd(n);
+});
+for (const [id, k] of Object.entries(CAMPOS_SPD)) {
+  $(id).addEventListener("input", () => {
+    if (!reg) return;
+    const v = $(id).value;
+    if (k === "nSpd") { reg.nSpd = parseInt(v) || ""; reg.nAuto = false; ayudaNspd(); }
+    else reg[k] = v;
+    reg.guardado = false;
+    refrescarVista(); pintarBarra();
+  });
+}
+function medDe(el) { const card = el.closest(".med"); return card && reg ? reg.meds.find(x => x.id === card.dataset.id) : null; }
+$("meds").addEventListener("input", e => {
+  const inp = e.target.closest("[data-campo]");
+  const m = inp && medDe(inp);
+  if (!m) return;
+  const k = inp.dataset.campo;
+  m[k] = inp.value;
+  if (k === "cad") m.cadIso = cadManual(inp.value);
+  if ((k === "lote" || k === "cad") && m.estado === "pendiente") m.estado = "mano";
+  reg.guardado = false;
+  refrescarMed(m); refrescarVista(); pintarBarra();
+});
+$("meds").addEventListener("change", e => {
+  const inp = e.target.closest("[data-campo]");
+  const m = inp && medDe(inp);
+  if (!m) return;
+  if (inp.dataset.campo === "cn") {
+    m.cn = inp.value.replace(/\D/g, "").slice(0, 6);
+    inp.value = m.cn;
+    if (!m.nombre) completarNombre(m);
+  }
+  if (inp.dataset.campo === "nombre" && m.cn && m.nombre.trim()) {
+    datos.catalogo[m.cn] = m.nombre.trim(); guardarDatos();
+    if ($("leido").textContent.includes(`CN ${m.cn}.`)) mostrarLeido(`Nombre del CN ${m.cn} guardado para la próxima vez.`);
+  }
+  refrescarMed(m); refrescarVista();
+});
+$("meds").addEventListener("click", e => {
+  const m = medDe(e.target);
+  if (!m) return;
+  if (e.target.closest("[data-quitar-med]")) {
+    if (!confirm(`¿Quitar ${m.nombre || "este medicamento"} de este SPD?`)) return;
+    reg.meds = reg.meds.filter(x => x !== m);
+    reg.guardado = false;
+    pintarMeds(); refrescarVista(); pintarBarra();
+  }
+  if (e.target.closest("[data-mantener]")) {
+    m.estado = "mismo";
+    m.fecha = hoyTexto();
+    reg.guardado = false;
+    pintarMeds(); refrescarVista(); pintarBarra();
+  }
+});
+$("btn-med-mano").addEventListener("click", () => {
+  if (!reg) { aviso("Elige primero el paciente."); $("buscar-spd").focus(); return; }
+  const m = medVacio({ fecha: hoyTexto() });
+  reg.meds.push(m);
+  reg.guardado = false;
+  pintarMeds();
+  const card = tarjetaMed(m);
+  if (card) card.querySelector('[data-campo="cn"]').focus();
+  refrescarVista(); pintarBarra();
+});
+$("btn-guardar-spd").addEventListener("click", () => {
+  if (!reg) { aviso("Elige primero el paciente."); return; }
+  guardarRegistro();
+});
+$("btn-nuevo-spd").addEventListener("click", () => {
+  if (!reg) { aviso("Elige primero el paciente."); return; }
+  if (hayCambiosSinGuardar() && !confirm("Este registro no está guardado. ¿Empezar otro igualmente?")) return;
+  nuevoRegistro(reg.paciente);
+  mostrarLeido("Registro nuevo con la medicación de su último SPD guardado.");
+  paginaVista = 0;
+  pintarSpd();
+  $("escaneo").focus();
+});
+$("regs").addEventListener("click", async e => {
+  const ab = e.target.closest("[data-abrir]");
+  if (ab) {
+    if (hayCambiosSinGuardar() && !confirm("Este registro no está guardado. ¿Abrir el otro igualmente?")) return;
+    let r = datos.registrosSPD.find(x => x.id === ab.dataset.abrir);
+    if (!r) return;
+    if (r.ligero) {
+      ab.disabled = true; ab.textContent = "Abriendo…";
+      try { r = await cargarRegistro(r.id); }
+      catch (err) { r = null; }
+      if (!r) { aviso("No se ha podido descargar ese registro. Prueba otra vez."); pintarRegistros(); return; }
+      const k = datos.registrosSPD.findIndex(x => x.id === r.id);
+      if (k >= 0) datos.registrosSPD[k] = r;
+    }
+    reg = JSON.parse(JSON.stringify(r));
+    reg.meds.forEach(m => { m.id = nuevoId(); });
+    reg.guardado = true; reg.nAuto = false;
+    mostrarLeido(`Abierto el registro del ${fmtFecha(reg.fecha)}.`);
+    paginaVista = 0;
+    pintarSpd();
+    return;
+  }
+  const bo = e.target.closest("[data-borrar-reg]");
+  if (bo) {
+    const r = datos.registrosSPD.find(x => x.id === bo.dataset.borrarReg);
+    if (!r || !confirm(`¿Borrar el registro del ${fmtFecha(r.fecha)} (Nº SPD ${r.nSpd || "—"})? No se puede deshacer.`)) return;
+    datos.registrosSPD = datos.registrosSPD.filter(x => x !== r);
+    datos.registrosBorrados[r.id] = Date.now();
+    guardarDatos();
+    if (reg && reg.id === r.id) reg.guardado = false;
+    pintarRegistros(); pintarPacientesSpd(); pintarBarra();
+  }
+});
+
+function dibujarPapelSpd() {
+  if (!reg) { $("papel").innerHTML = `<div class="hint">Elige el paciente y verás aquí su registro.</div>`; return 1; }
+  const doc = new DocumentoSvg();
+  dibujarRegistro(doc, reg);
+  const paginas = doc.paginas.length;
+  paginaVista = Math.min(paginaVista, paginas - 1);
+  $("papel").innerHTML = doc.svg(paginaVista);
+  return paginas;
+}
+
+/* ---------- Vista previa en papel ---------- */
+function caja(mm) {
+  return { left: (mm.x / A4.w * 100) + "%", top: (mm.y / A4.h * 100) + "%", width: (mm.w / A4.w * 100) + "%", height: (mm.h / A4.h * 100) + "%" };
+}
+function estilo(mm) { const c = caja(mm); return `left:${c.left};top:${c.top};width:${c.width};height:${c.height}`; }
+
+function dibujarPapelPeg() {
+  const todas = pegatinasVisibles();
+  const paginas = Math.max(1, Math.ceil(todas.length / POR_PAGINA));
+  paginaVista = Math.min(paginaVista, paginas - 1);
+  const trozo = todas.slice(paginaVista * POR_PAGINA, (paginaVista + 1) * POR_PAGINA);
+  if (!trozo.length) {
+    $("papel").innerHTML = `<div class="hint">Marca los clientes y verás aquí la etiqueta de cada uno.</div>`;
+    return paginas;
+  }
+  $("papel").innerHTML = trozo.map((p, i) => {
+    const col = i % 2, fila = Math.floor(i / 2);
+    const x = PEG.xIni + col * (PEG.ancho + PEG.separacionX);
+    const y = PEG.margenSup + fila * PEG.pasoY;
+    return `<div class="mini${p.borrador ? " borrador" : ""}" style="${estilo({ x, y, w: PEG.ancho, h: PEG.alto })}">
+      <div class="ln"><span class="k">PACIENTE:</span><span class="v">${escHtml(p.paciente)}</span></div>
+      <div class="ln"><span class="k">FARMACIA:</span><span class="v">${FARMACIA}</span></div>
+      <div class="ln tel"><span class="k">Nº TEL FARMACIA:</span><span class="v">${TELEFONO}</span></div>
+      <div class="ln"><span class="k">SEMANA:</span><span class="v">${escHtml(p.semana)}</span></div>
+    </div>`;
+  }).join("");
+  return paginas;
+}
+function dibujarPapelElab() {
+  const v = valoresElab();
+  if (!v.fecha) { $("papel").innerHTML = `<div class="hint">Elige la fecha de la primera fila.</div>`; return 1; }
+  const paginas = Math.max(1, Math.ceil(v.filas / ELAB.filasPorPagina));
+  paginaVista = Math.min(paginaVista, paginas - 1);
+  const anchoCol = ELAB.anchoTotal / v.columnas;
+  const desde = paginaVista * ELAB.filasPorPagina;
+  const hasta = Math.min(v.filas, desde + ELAB.filasPorPagina);
+  let html = "";
+  for (let f = desde; f < hasta; f++) {
+    const y = ELAB.margenSup + (f - desde) * ELAB.altoFila;
+    const fecha = ddmmaa(sumarDias(v.fecha, 7 * f));
+    for (let c = 0; c < v.columnas; c++) {
+      html += `<div class="etiqueta${v.corte ? " corte" : ""}" style="${estilo({ x: ELAB.margenIzq + c * anchoCol, y, w: anchoCol, h: ELAB.altoFila })}">FECHA DE ELABORACIÓN<br><b>${fecha}</b><br>Nº ${v.numInicial + f}</div>`;
+    }
+  }
+  $("papel").innerHTML = html;
+  const ult = v.numInicial + v.filas - 1;
+  const fUlt = sumarDias(v.fecha, 7 * (v.filas - 1));
+  $("frase-elab").innerHTML = `La primera fila es la <b>Nº ${v.numInicial}</b> del ${ddmmaa(v.fecha)} y la última la <b>Nº ${ult}</b> del ${ddmmaa(fUlt)}. Son ${v.filas * v.columnas} etiquetas.`;
+  return paginas;
+}
+function pintarPaginador(paginas) {
+  $("pag-texto").textContent = `Hoja ${paginaVista + 1} de ${paginas}`;
+  $("pag-ant").disabled = paginaVista <= 0;
+  $("pag-sig").disabled = paginaVista >= paginas - 1;
+  $("pag-ant").parentElement.classList.toggle("oculto", paginas < 2);
+}
+$("pag-ant").addEventListener("click", () => { paginaVista--; refrescarVista(); });
+$("pag-sig").addEventListener("click", () => { paginaVista++; refrescarVista(); });
+
+function refrescarVista() {
+  if (!modo) return;
+  const paginas = modo === "peg" ? dibujarPapelPeg() : modo === "spd" ? dibujarPapelSpd() : dibujarPapelElab();
+  pintarPaginador(paginas);
+  pintarBarra();
+}
+function pintarBarra() {
+  if (modo === "peg") {
+    const enHoja = expandir(hoja);
+    const borrador = expandir(gruposBorrador());
+    const aImprimir = enHoja.length ? enHoja : borrador;
+    const clientes = new Set(aImprimir.map(p => p.paciente)).size;
+    $("btn-anadir").disabled = !borrador.length;
+    $("btn-poner").disabled = !borrador.length;
+    $("btn-imprimir").disabled = !aImprimir.length;
+    $("btn-descargar").disabled = !aImprimir.length;
+    if (!aImprimir.length) $("barra-texto").textContent = "Marca los clientes para ver sus etiquetas.";
+    else if (enHoja.length && borrador.length) $("barra-texto").innerHTML = `En la página: <b>${enHoja.length}</b>. Las de la línea verde aún no: pulsa «Poner en la página».`;
+    else $("barra-texto").innerHTML = `<b>${aImprimir.length}</b> etiqueta${aImprimir.length > 1 ? "s" : ""} de <b>${clientes}</b> cliente${clientes > 1 ? "s" : ""}, en la misma página.`;
+  } else if (modo === "spd") {
+    $("btn-imprimir").disabled = !reg;
+    $("btn-descargar").disabled = !reg;
+    if (!reg) { $("barra-texto").textContent = "Elige el paciente para ver su registro."; return; }
+    const n = reg.meds.length;
+    const avisos = reg.meds.filter(m => estadoMed(m)[0] !== "ok").length;
+    $("barra-texto").innerHTML = `<b>${n}</b> medicamento${n === 1 ? "" : "s"} de <b>${escHtml(reg.paciente)}</b>.` +
+      (avisos ? ` <b style="color:#9a5b00">${avisos} con aviso</b> (en naranja o rojo).` : "") +
+      (reg.guardado ? " Guardado." : " Sin guardar todavía.");
+  } else {
+    const v = valoresElab();
+    const ok = !!v.fecha;
+    $("btn-imprimir").disabled = !ok;
+    $("btn-descargar").disabled = !ok;
+    $("barra-texto").innerHTML = ok ? `Nº <b>${v.numInicial}</b> al <b>${v.numInicial + v.filas - 1}</b> · ${v.filas} filas` : "Elige la fecha.";
+  }
+}
+function actualizar() {
+  if (modo === "peg") { pintarPacientes(); fraseSemana(); ayudaCantidad(); pintarHoja(); }
+  if (modo === "spd") { pintarPacientesSpd(); pintarRegistros(); }
+  paginaVista = 0;
+  refrescarVista();
+}
+
+/* ---------- Imprimir y descargar ---------- */
+function blobActual() {
+  if (modo === "peg") {
+    const fijas = expandir(hoja);
+    const lista = fijas.length ? fijas : expandir(gruposBorrador());
+    if (!lista.length) return null;
+    return { blob: pdfPegatinas(lista), nombre: `Pegatinas ${aIso(calSemana.sel || hoy())}.pdf`, soloBorrador: !fijas.length };
+  }
+  if (modo === "spd") {
+    if (!reg) return null;
+    return { blob: pdfRegistro(reg), nombre: `Registro SPD ${reg.paciente} ${reg.fecha}${reg.nSpd ? " N" + reg.nSpd : ""}.pdf`, spd: true };
+  }
+  const v = valoresElab();
+  if (!v.fecha) return null;
+  const ult = v.numInicial + v.filas - 1;
+  return {
+    blob: pdfEtiquetas(v.numInicial, v.fecha, v.filas, v.columnas, v.corte),
+    nombre: `Elaboracion N${v.numInicial}-${ult}.pdf`,
+    ult, fechaUlt: aIso(sumarDias(v.fecha, 7 * (v.filas - 1)))
+  };
+}
+function recordarElaboracion(res) {
+  if (modo !== "elab" || !res) return;
+  datos.ultimaElaboracion = res.ult;
+  datos.ultimaFechaElaboracion = res.fechaUlt;
+  guardarDatos();
+  $("info-ultimo").innerHTML = `Hecho hasta la <b>Nº ${res.ult}</b>. La próxima vez que abras esto, empezará en la Nº ${res.ult + 1}.`;
+}
+function descargar(blob, nombre) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = nombre; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+$("btn-descargar").addEventListener("click", () => {
+  const res = blobActual();
+  if (!res) return;
+  descargar(res.blob, res.nombre);
+  if (res.spd) guardarRegistro(true);
+  if (modo === "peg" && res.soloBorrador) confirmarBorrador();
+  recordarElaboracion(res);
+  actualizar();
+});
+$("btn-imprimir").addEventListener("click", () => {
+  const res = blobActual();
+  if (!res) return;
+  const url = URL.createObjectURL(res.blob);
+  const marco = $("impresora");
+  marco.onload = () => { try { marco.contentWindow.focus(); marco.contentWindow.print(); } catch (e) { window.open(url); } };
+  marco.src = url;
+  if (res.spd) guardarRegistro(true);
+  if (modo === "peg" && res.soloBorrador) confirmarBorrador();
+  recordarElaboracion(res);
+  actualizar();
+});
+
+/* ---------- Copia de seguridad ---------- */
+$("btn-exportar").addEventListener("click", async () => {
+  try { await cargarTodosRegistros(); }
+  catch (e) { aviso("No se han podido descargar todos los registros. Prueba otra vez."); return; }
+  const { ...copiaDatos } = datos;
+  copiaDatos.registrosSPD = datos.registrosSPD.map(({ ligero, ...r }) => r);
+  const blob = new Blob([JSON.stringify(copiaDatos, null, 2)], { type: "application/json" });
+  descargar(blob, `copia etiquetas farmacia ${aIso(hoy())}.json`);
+});
+$("btn-importar").addEventListener("click", () => $("fichero-importar").click());
+$("btn-cargar-json").addEventListener("click", () => $("fichero-importar").click());
+$("fichero-importar").addEventListener("change", async e => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  let d;
+  try {
+    d = JSON.parse(await f.text());
+    if (!d || typeof d !== "object" || !Array.isArray(d.pacientes)) throw new Error();
+  } catch (err) { aviso("Ese archivo no es un JSON de datos de esta página."); return; }
+  const regs = Array.isArray(d.registrosSPD) ? d.registrosSPD.length : 0;
+  $("dlg-nombre").textContent = f.name;
+  $("dlg-resumen").textContent = `Tiene ${d.pacientes.length} paciente${d.pacientes.length === 1 ? "" : "s"} y ${regs} registro${regs === 1 ? "" : "s"} SPD. ` +
+    "Después se guardará cifrado en GitHub.";
+  const dlg = $("dlg-cargar");
+  dlg.archivo = d;
+  dlg.showModal();
+});
+$("dlg-cargar").addEventListener("click", e => {
+  const dlg = $("dlg-cargar");
+  const b = e.target.closest("[data-accion]");
+  if (e.target === dlg) { dlg.close(); return; }            // clic fuera
+  if (!b) return;
+  const accion = b.dataset.accion, d = dlg.archivo;
+  dlg.close(); dlg.archivo = null;
+  if (accion === "cancelar" || !d) return;
+  if (hayCambiosSinGuardar() && !confirm(`El registro de ${reg.paciente} no está guardado y se cerrará. ¿Seguimos?`)) return;
+  const ahora = Date.now();
+  (d.registrosSPD || []).forEach(r => { if (r && r.id && !r.actualizado) r.actualizado = ahora; });
+  if (accion === "sustituir") {
+    const antes = datos.registrosSPD.map(r => r.id);
+    datos = completarDatos(d);
+    datos.pacientes = [...new Set(datos.pacientes.map(normalizarNombre).filter(Boolean))];
+    const ids = new Set(datos.registrosSPD.map(r => r.id));
+    for (const id of antes) if (!ids.has(id)) datos.registrosBorrados[id] = ahora;
+  } else {
+    datos = unirDatos(d, datos);
+  }
+  datos.registrosSPD.filter(r => r.meds).forEach(r => marcarRegistro(r.id));
+  guardarDatos(accion === "sustituir");
+  reg = null;
+  refrescarTodo();
+  if (modo === "spd") pintarSpd();
+  if (modo === "elab") prepararElaboracion();
+  aviso(accion === "sustituir" ? "Datos cargados." : "Datos juntados con los que había.");
+});
+
+ordenarPacientes();
+prepararElaboracion();
+iniciarWeb();
+</script>
+</body>
+</html>
