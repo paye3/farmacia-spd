@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "repoDatos": "paye3/Farmacia",
+ "cifrado": "AES-256-GCM, clave por usuario con PBKDF2-SHA-512",
+ "token": {
+  "iv": "2XEh7I0ZNfKSgEAb",
+  "ct": "uKoWq8L9tPcV7qVdKlYc5sBbprKW+17yqZ1c9mnQhL23u1K3PLHc5iBHoCnUSH8/gRF0aukfL04wlQxLqGPs14UNRN7R3zxFep7jh9DLCJomKMPS67ZNglnDP8CDmA3rm4XYlERnI63z7P5k6w=="
+ },
+ "lista": {
+  "iv": "OP4e2LwpeH6xliRk",
+  "ct": "X1xp6YnxIfwNLfmOyXNv4GgpNWhB7ALJfXbHzWpqq1J/gm70Xk9lyq0lLZpbuO+2C1pkHOsdAd6wzIBhoON7IvTvWyrFoNohffx763dbbMc5+In13avKAImLgkljXkhgN7X8kwo13uzYqKGVquy7Vy8vNIaL3EUa6aGa6eNcCbjtLBFmjx8bpkihZbiC+3NxoLozgyuUnHTcH34Erym9WSUVZKtSHJpfR8jzkMtdNBSpkBonHiwDqqYq5XROPLUG28aFCoRqem9w//6lTa8iIEpmrqD9ygaUD98Nk7aEsVczd2HfMqZbLfAxraaakmk145oEvela1LxZQ6/XRT0uXs1uNzIBmeiPqidlaJfBf3dmoBc3yXUwNsi9DDwoTdCLLp25aXs/QuW95JbJyGCHUJdZlD0iHMaTp6Ei6xC3kbv+E3+7V7qD15npDJ5IM/D0RBE="
+ },
+ "usuarios": {
+  "71ce4634e0c24f7dbc3f422a0cf56312c5d84be305e5cf15ea3b6c4698a21c6925c05f460fc62679da9e2e4ff191ca934ce266b75af395e365309b2bffd22d0b": {
+   "sal": "MdkXmsLVJtfIwavoPTXc8w==",
+   "iter": 210000,
+   "iv": "4XJlxY9wBnFo7kGG",
+   "ct": "Cyk/NfS6/iB/y7dmrIKaO2971uH9VDsiAhYvfzEAe2D68RJN9Pwb32+0eT+FXmD7"
+  },
+  "33d3428691d45e1846c5dfa0f11de50e3804126f6281613e382e39954905d5e95d683cc3e58443c8a85b1cfaeddb637c101b9cecdce92844a29cfc79e5b6f870": {
+   "sal": "Y6dy0KZVrVyFbGv1nTMgbg==",
+   "iter": 210000,
+   "iv": "FOwy5uzyfyosA6PK",
+   "ct": "t0UUhiTj5mqE+Uzi4ryeCk6Azv0OsfXSgzn6FItnuMkkRRBBMI03hiAFpDIZWgDT"
+  }
+ }
+}
