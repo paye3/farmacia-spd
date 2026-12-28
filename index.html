@@ -299,8 +299,6 @@
   .med label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--gris); font-weight: 650; }
   .med input[type=text] { padding: 8px 9px; font-size: 16px; border-radius: 8px; }
   .med-pos input[type=text] { text-align: center; }
-  .med .mantener { margin-top: 8px; border: 1.5px solid #f0b44c; background: #fff; color: #7a4800; border-radius: 999px; padding: 7px 12px; font-size: 14px; font-weight: 650; cursor: pointer; }
-  .med .mantener:hover { background: #fff1d6; }
   .verif { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
   .verif-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid #eef1f3; border-radius: 10px; padding: 8px 10px; }
   .verif-fila .t { flex: 1 1 200px; font-size: 14px; }
@@ -1866,24 +1864,33 @@ function numSpdPara(iso) {
   const n = datos.ultimaElaboracion + Math.floor(dias / 7);
   return n > 0 ? n : "";
 }
+// Medicamento que viene del SPD anterior y que todavía no se ha vuelto a escanear (una caja puede durar un mes)
+const esAnterior = m => m.estado === "anterior" || m.estado === "pendiente";
 function estadoMed(m) {
   const fecha = reg ? reg.fecha : "";
   if (!m.cn && !m.nombre) return ["pend", "Escribe el CN o escanea la caja"];
   if (m.cadIso && fecha && m.cadIso < fecha) return ["mal", "Caducado"];
-  if (m.estado === "pendiente") return ["pend", "Falta escanear esta semana (son el lote y la caducidad de la vez anterior)"];
+
   if (m.buscando) return ["ok", "Buscando el nombre en el CIMA…"];
   if (!m.nombre) return ["pend", "Falta el nombre: escríbelo una vez y se recordará"];
   if (m.cadIso && fecha && m.cadIso < aIso(sumarDias(deIso(fecha), 7))) return ["pend", "Caduca antes de una semana"];
   if (m.estado === "mismo") return ["ok", "Misma caja que la vez anterior"];
-  return ["ok", m.estado === "escaneado" ? "Escaneado ✓" : "Escrito a mano"];
+  if (esAnterior(m)) return ["ok", m.fecha ? `Escaneado el ${m.fecha}` : "Caja de la vez anterior"];
+  return ["ok", m.estado === "escaneado" ? (m.fecha ? `Escaneado el ${m.fecha} ✓` : "Escaneado ✓") : "Escrito a mano"];
 }
 
+// Para planes guardados antes de que el plan llevara la fecha: se busca en el último registro del paciente
+function fechaGuardada(paciente, m) {
+  const regs = datos.registrosSPD.filter(r => r.paciente === paciente && r.meds).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  for (const r of regs) { const x = r.meds.find(y => y.cn === m.cn && y.lote === m.lote && y.fecha); if (x) return x.fecha; }
+  return "";
+}
 function nuevoRegistro(paciente) {
   const f = aIso(hoy());
   const plan = (datos.planes || {})[paciente] || [];
   reg = {
     id: "r" + Date.now().toString(36), paciente, fecha: f, nSpd: numSpdPara(f), nAuto: true,
-    meds: plan.map(m => medVacio({ ...m, fecha: "", series: [], estado: "pendiente" })),
+    meds: plan.map(m => medVacio({ ...m, fecha: m.fecha || fechaGuardada(paciente, m), series: m.series || [], estado: "anterior" })),
     // Material, firmas y verificación final se rellenan a mano en el papel
     material: "", elaborador: "", verif1: "", apto: {}, incidencias: "", verificador: "", fechaVerif: "", guardado: false
   };
@@ -1899,7 +1906,7 @@ function guardarRegistro(silencioso) {
   const esElUltimo = !datos.registrosSPD.some(r => r.paciente === reg.paciente && r.id !== reg.id && r.fecha > reg.fecha);
   if (esElUltimo) {
     datos.planes[reg.paciente] = reg.meds.filter(m => m.cn || m.nombre).map(m => ({
-      cn: m.cn, nombre: m.nombre, lote: m.lote, cad: m.cad, cadIso: m.cadIso,
+      cn: m.cn, nombre: m.nombre, lote: m.lote, cad: m.cad, cadIso: m.cadIso, fecha: m.fecha || "", series: m.series || [],
       unidades: m.unidades, des: m.des, com: m.com, cen: m.cen, noc: m.noc
     }));
     datos.planesTs[reg.paciente] = Date.now();
@@ -1959,7 +1966,6 @@ function htmlMed(m) {
       <label title="Unidades semanales">Uds. sem.<input type="text" data-campo="unidades" value="${v("unidades")}" inputmode="decimal"></label>
     </div>
     <div class="med-pos">${POSOLOGIA.map(([k, t]) => `<label>${t}<input type="text" data-campo="${k}" value="${v(k)}" inputmode="decimal"></label>`).join("")}</div>
-    ${m.estado === "pendiente" && m.lote ? `<button type="button" class="mantener" data-mantener>Es la misma caja: mantener lote ${v("lote")}</button>` : ""}
   </div>`;
 }
 function pintarMeds() {
@@ -2037,20 +2043,26 @@ function procesarEscaneo(raw) {
   const mismos = reg.meds.filter(m => m.cn === r.cn);
   // Cada caja lleva su número de serie en el DataMatrix: así se distinguen dos cajas del mismo medicamento, aunque tengan el mismo lote
   const repetida = r.serie ? mismos.find(x => (x.series || []).includes(r.serie)) : null;
-  const pendientes = mismos.filter(x => x.estado === "pendiente");
-  let m = repetida ? null : (pendientes.find(x => r.lote && x.lote === r.lote) || pendientes[0]);
+  const anteriores = mismos.filter(esAnterior);
+  let m = repetida ? null : (anteriores.find(x => r.lote && x.lote === r.lote) || anteriores[0]);
   let msg;
   if (repetida) {
     m = repetida;
-    msg = "esta caja ya estaba escaneada";
+    msg = repetida.fecha ? `esta caja ya estaba escaneada el ${repetida.fecha}` : "esta caja ya estaba escaneada";
   } else if (m) {
     const igual = r.lote && r.lote === m.lote;
+    if (!r.serie && igual) {          // sin número de serie no se sabe si es otra caja: no se toca la fecha
+      m.estado = "escaneado";
+      msg = "mismo lote que la vez anterior";
+      reg.guardado = false; pintarMeds(); mostrarLeido(`${resumen} — ${msg}.`); refrescarVista(); pintarRegistros();
+      return;
+    }
     if (r.lote) m.lote = r.lote;
     if (r.cad) { m.cad = r.cad.texto; m.cadIso = r.cad.iso; }
     m.series = r.serie ? [r.serie] : [];
     m.estado = "escaneado";
     m.fecha = hoyTexto();
-    msg = igual ? "mismo lote que la vez anterior" : "lote y caducidad actualizados";
+    msg = "caja nueva: lote, caducidad y fecha actualizados";
   } else {
     m = medVacio({ cn: r.cn, nombre: datos.catalogo[r.cn] || (mismos[0] && mismos[0].nombre) || "", lote: r.lote,
       cad: r.cad ? r.cad.texto : "", cadIso: r.cad ? r.cad.iso : "", fecha: hoyTexto(), estado: "escaneado",
@@ -2090,12 +2102,35 @@ $("escaneo").addEventListener("keydown", e => {
 
 /* Eventos del panel */
 $("buscar-spd").addEventListener("input", pintarPacientesSpd);
-function elegirPacienteSpd(p) {
+async function abrirRegistro(id) {
+  let r = datos.registrosSPD.find(x => x.id === id);
+  if (!r) return false;
+  if (r.ligero) {
+    try { r = await cargarRegistro(r.id); } catch (err) { r = null; }
+    if (!r) { aviso("No se ha podido descargar ese registro. Prueba otra vez."); pintarRegistros(); return false; }
+    const k = datos.registrosSPD.findIndex(x => x.id === r.id);
+    if (k >= 0) datos.registrosSPD[k] = r;
+  }
+  reg = JSON.parse(JSON.stringify(r));
+  reg.meds.forEach(m => { m.id = nuevoId(); });
+  reg.guardado = true; reg.nAuto = false;
+  paginaVista = 0;
+  pintarSpd();
+  return true;
+}
+async function elegirPacienteSpd(p) {
   if (reg && reg.paciente === p) return;
   if (hayCambiosSinGuardar() && !confirm(`El registro de ${reg.paciente} no está guardado. ¿Dejarlo y pasar a ${p}?`)) return;
+  const deHoy = datos.registrosSPD.filter(r => r.paciente === p && r.fecha === aIso(hoy())).sort((a, b) => (b.actualizado || 0) - (a.actualizado || 0))[0];
+  if (deHoy && await abrirRegistro(deHoy.id)) {
+    $("buscar-spd").value = "";
+    mostrarLeido(`Abierto el registro de hoy (Nº SPD ${deHoy.nSpd || "—"}). Puedes seguir escaneando.`);
+    $("escaneo").focus();
+    return;
+  }
   nuevoRegistro(p);
   $("buscar-spd").value = "";
-  mostrarLeido(reg.meds.length ? `Cargados ${reg.meds.length} medicamentos de su último SPD. Escanea las cajas.` : "Primer SPD de este paciente. Escanea las cajas.");
+  mostrarLeido(reg.meds.length ? `Cargados ${reg.meds.length} medicamentos de su último SPD, con su fecha. Escanea solo las cajas nuevas.` : "Primer SPD de este paciente. Escanea las cajas.");
   paginaVista = 0;
   pintarSpd();
   $("escaneo").focus();
@@ -2131,7 +2166,7 @@ $("meds").addEventListener("input", e => {
   const k = inp.dataset.campo;
   m[k] = inp.value;
   if (k === "cad") m.cadIso = cadManual(inp.value);
-  if ((k === "lote" || k === "cad") && m.estado === "pendiente") m.estado = "mano";
+  if ((k === "lote" || k === "cad") && esAnterior(m)) m.estado = "mano";
   reg.guardado = false;
   refrescarMed(m); refrescarVista(); pintarBarra();
 });
@@ -2159,12 +2194,7 @@ $("meds").addEventListener("click", e => {
     reg.guardado = false;
     pintarMeds(); refrescarVista(); pintarBarra();
   }
-  if (e.target.closest("[data-mantener]")) {
-    m.estado = "mismo";
-    m.fecha = hoyTexto();
-    reg.guardado = false;
-    pintarMeds(); refrescarVista(); pintarBarra();
-  }
+
 });
 $("btn-med-mano").addEventListener("click", () => {
   if (!reg) { aviso("Elige primero el paciente."); $("buscar-spd").focus(); return; }
@@ -2193,22 +2223,8 @@ $("regs").addEventListener("click", async e => {
   const ab = e.target.closest("[data-abrir]");
   if (ab) {
     if (hayCambiosSinGuardar() && !confirm("Este registro no está guardado. ¿Abrir el otro igualmente?")) return;
-    let r = datos.registrosSPD.find(x => x.id === ab.dataset.abrir);
-    if (!r) return;
-    if (r.ligero) {
-      ab.disabled = true; ab.textContent = "Abriendo…";
-      try { r = await cargarRegistro(r.id); }
-      catch (err) { r = null; }
-      if (!r) { aviso("No se ha podido descargar ese registro. Prueba otra vez."); pintarRegistros(); return; }
-      const k = datos.registrosSPD.findIndex(x => x.id === r.id);
-      if (k >= 0) datos.registrosSPD[k] = r;
-    }
-    reg = JSON.parse(JSON.stringify(r));
-    reg.meds.forEach(m => { m.id = nuevoId(); });
-    reg.guardado = true; reg.nAuto = false;
-    mostrarLeido(`Abierto el registro del ${fmtFecha(reg.fecha)}.`);
-    paginaVista = 0;
-    pintarSpd();
+    ab.disabled = true; ab.textContent = "Abriendo…";
+    if (await abrirRegistro(ab.dataset.abrir)) mostrarLeido(`Abierto el registro del ${fmtFecha(reg.fecha)}.`);
     return;
   }
   const bo = e.target.closest("[data-borrar-reg]");
